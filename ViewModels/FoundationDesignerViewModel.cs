@@ -54,74 +54,7 @@ namespace FoundationDesigner.ViewModels
 		[RelayCommand]
 		private void Calculate()
 		{
-			// --- Cac he so kha nang chiu tai (Nq, Nc, Ngamma) theo Meyerhof ---
-			double phiRad = GocMaSat * Math.PI / 180.0;
-			double Nq = Math.Exp(Math.PI * Math.Tan(phiRad))
-			            * Math.Pow(Math.Tan(Math.PI / 4.0 + phiRad / 2.0), 2);
-			double Nc = GocMaSat > 0 ? (Nq - 1.0) / Math.Tan(phiRad) : 5.14;
-			double Ngamma = 2.0 * (Nq - 1.0) * Math.Tan(phiRad);
-
-			const double m1 = 1.1, m2 = 1.0, ktc = 1.0;
-
-			// --- Uoc tinh R ban dau (bo qua so hang phu thuoc B) ---
-			double R0 = m1 * m2 / ktc * (Nq * Hm * GammaTb + Nc * LinhDinh);
-			double denominator = R0 - GammaTb * Hm;
-			if (denominator <= 0) denominator = R0;
-
-			double F = No / denominator;
-			if (F <= 0 || double.IsNaN(F) || double.IsInfinity(F)) F = 4.0;
-
-			double B = Math.Ceiling(Math.Sqrt(F) * 10.0) / 10.0;
-			double L = B;
-
-			// --- Lap lai 1 lan de chinh xac hon ---
-			double R = m1 * m2 / ktc * (0.5 * Ngamma * B * GammaDat + Nq * Hm * GammaTb + Nc * LinhDinh);
-			denominator = R - GammaTb * Hm;
-			if (denominator <= 0) denominator = R;
-			F = No / denominator;
-			if (F <= 0 || double.IsNaN(F) || double.IsInfinity(F)) F = 4.0;
-			B = Math.Ceiling(Math.Sqrt(F) * 10.0) / 10.0;
-			L = B;
-			R = m1 * m2 / ktc * (0.5 * Ngamma * B * GammaDat + Nq * Hm * GammaTb + Nc * LinhDinh);
-
-			// --- Ap luc tai day mong ---
-			double G = GammaTb * Hm * B * L;
-			double N_total = No + G;
-			double qtb = N_total / (B * L);
-			double Mx_total = Mxo + Qyo * Hm;
-			double My_total = Myo + Qxo * Hm;
-			double Wx = B * L * L / 6.0;
-			double Wy = L * B * B / 6.0;
-			double qmax = qtb + Mx_total / Wx + My_total / Wy;
-			double qmin = qtb - Mx_total / Wx - My_total / Wy;
-
-			// --- Chieu cao mong (don gian: h0 >= 0.2B, lam tron len 0.1m) ---
-			double h0 = Math.Ceiling(0.2 * B * 10.0) / 10.0;
-			if (h0 < 0.25) h0 = 0.25;
-			double H = h0 + 0.05; // cong them lop bao ve 50mm
-
-			// --- Dien tich cot thep yeu cau (mo hinh consol tu mat cot) ---
-			const double bc = 0.3, lc = 0.3; // gia thiet tiet dien cot 300x300 mm
-			double armX = (B - bc) / 2.0;
-			double armY = (L - lc) / 2.0;
-			double Mfnd_x = qmax * armX * armX / 2.0; // kN.m/m
-			double Mfnd_y = qmax * armY * armY / 2.0;
-			double Rs_kNm2 = Rs * 1000.0;             // MPa -> kN/m2
-			double asxReq = Mfnd_x / (0.9 * h0 * Rs_kNm2) * 1e6; // mm2/m
-			double asyReq = Mfnd_y / (0.9 * h0 * Rs_kNm2) * 1e6;
-
-			var resultVm = new FoundationResultViewModel
-			{
-				R            = Math.Round(R,    2),
-				QMax         = Math.Round(qmax, 2),
-				QMin         = Math.Round(qmin, 2),
-				QTb          = Math.Round(qtb,  2),
-				FoundationB  = B,
-				FoundationL  = L,
-				FoundationH  = H,
-				AsxRequired  = Math.Round(asxReq, 1),
-				AsyRequired  = Math.Round(asyReq, 1),
-			};
+			var resultVm = new FoundationResultViewModel();
 
 			var resultView = new FoundationResultView(resultVm);
 			resultView.ShowDialog();

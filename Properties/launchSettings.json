@@ -1,0 +1,40 @@
+{
+  "profiles": {
+    "Revit 2021": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2021\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2021"
+    },
+    "Revit 2022": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2022\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2022"
+    },
+    "Revit 2023": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2023\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2023"
+    },
+    "Revit 2024": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2024\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2024"
+    },
+    "Revit 2025": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2025\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2025"
+    },
+    "Revit 2026": {
+      "commandName": "Executable",
+      "executablePath": "C:\\Program Files\\Autodesk\\Revit 2026\\Revit.exe",
+      "commandLineArgs": "/language ENG",
+      "workingDirectory": "C:\\Program Files\\Autodesk\\Revit 2026"
+    }
+  }
+}

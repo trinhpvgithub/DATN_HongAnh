@@ -67,7 +67,6 @@
     <ItemGroup>
         <Resource Include="Resources\Icons\RibbonIcon16.png" />
         <Resource Include="Resources\Icons\RibbonIcon32.png" />
-        <Resource Include="Resources\image\foundation.png" />
     </ItemGroup>
 
     <ItemGroup>
