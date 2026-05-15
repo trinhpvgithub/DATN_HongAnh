@@ -8,16 +8,16 @@
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
-    Title="Ket qua tinh toan - Chon thep mong don"
-    Height="620"
-    Width="820"
+    Title="Kết quả tính toán - Chọn thép móng đơn"
+    Width="620"
+    SizeToContent="Height"
     Background="#F0F2F5">
 
     <Window.Resources>
 
         <Style TargetType="GroupBox">
-            <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="Padding" Value="10,6,10,10"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Padding" Value="8,4,8,8"/>
             <Setter Property="BorderBrush" Value="#1565C0"/>
             <Setter Property="BorderThickness" Value="1.5"/>
             <Setter Property="Background" Value="White"/>
@@ -30,7 +30,7 @@
         </Style>
 
         <Style x:Key="ResultBox" TargetType="TextBox">
-            <Setter Property="Height" Value="27"/>
+            <Setter Property="Height" Value="26"/>
             <Setter Property="IsReadOnly" Value="True"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Padding" Value="6,0"/>
@@ -42,7 +42,7 @@
         </Style>
 
         <Style x:Key="InputBox" TargetType="TextBox">
-            <Setter Property="Height" Value="27"/>
+            <Setter Property="Height" Value="26"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Padding" Value="6,0"/>
             <Setter Property="FontSize" Value="12"/>
@@ -58,27 +58,17 @@
         </Style>
 
         <Style TargetType="ComboBox">
-            <Setter Property="Height" Value="27"/>
+            <Setter Property="Height" Value="26"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="BorderBrush" Value="#B0BEC5"/>
-        </Style>
-
-        <!-- Ket qua kiem tra: DAT = xanh la, KHONG DAT = do -->
-        <Style x:Key="CheckResult" TargetType="TextBlock">
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="Bold"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="HorizontalAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="#C62828"/>
-            <Setter Property="Text" Value="KHONG DAT"/>
         </Style>
 
     </Window.Resources>
 
     <Grid Margin="12,10,12,10">
         <Grid.RowDefinitions>
-            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
@@ -86,7 +76,7 @@
             <StackPanel>
 
                 <!-- ================================================ -->
-                <!-- ROW 1: Suc chiu tai nen  |  Kich thuoc mong      -->
+                <!-- ROW 1: Sức chịu tải nền  |  Kích thước móng     -->
                 <!-- ================================================ -->
                 <Grid Margin="0,0,0,0">
                     <Grid.ColumnDefinitions>
@@ -95,10 +85,10 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- GROUP: Suc chiu tai nen -->
+                    <!-- GROUP: Sức chịu tải nền -->
                     <GroupBox Grid.Column="0">
                         <GroupBox.Header>
-                            <TextBlock Text="Suc chiu tai nen" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                            <TextBlock Text="Sức chịu tải nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                         </GroupBox.Header>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -107,13 +97,13 @@
                                 <ColumnDefinition Width="45"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Suc chiu tai R :" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Sức chịu tải R :" Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding R, StringFormat=N2}"    Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
 
@@ -131,10 +121,10 @@
                         </Grid>
                     </GroupBox>
 
-                    <!-- GROUP: Kich thuoc mong -->
+                    <!-- GROUP: Kích thước móng -->
                     <GroupBox Grid.Column="2">
                         <GroupBox.Header>
-                            <TextBlock Text="Kich thuoc mong" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                            <TextBlock Text="Kích thước móng" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                         </GroupBox.Header>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -143,25 +133,25 @@
                                 <ColumnDefinition Width="30"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Chieu rong B :" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều rộng B :" Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FoundationB, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chieu dai L :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều dài L :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FoundationL, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="1" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Chieu cao h :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều cao h :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding FoundationH, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Dien tich :"    Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Diện tích :"    Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="3" Grid.Column="1"
                                        Style="{StaticResource ResultBox}">
                                 <TextBox.Text>
@@ -177,11 +167,11 @@
                 </Grid>
 
                 <!-- ================================================ -->
-                <!-- ROW 2: Kiem tra dieu kien                         -->
+                <!-- ROW 2: Kiểm tra điều kiện                        -->
                 <!-- ================================================ -->
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Kiem tra dieu kien ap luc nen" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                        <TextBlock Text="Kiểm tra điều kiện áp lực nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                     </GroupBox.Header>
                     <Grid>
                         <Grid.ColumnDefinitions>
@@ -190,8 +180,8 @@
                             <ColumnDefinition Width="*"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
                             <RowDefinition Height="28"/>
-                            <RowDefinition Height="32"/>
                         </Grid.RowDefinitions>
 
                         <!-- Header row -->
@@ -207,90 +197,33 @@
 
                         <!-- Result badges -->
                         <Border Grid.Row="1" Grid.Column="0" CornerRadius="4" Margin="20,2"
-                                HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="#C62828"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding CheckQtb}" Value="True">
-                                            <Setter Property="Background" Value="#2E7D32"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <TextBlock HorizontalAlignment="Center" Padding="0,4"
-                                       Foreground="White" FontWeight="Bold" FontSize="12">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="KHONG DAT"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CheckQtb}" Value="True">
-                                                <Setter Property="Text" Value="DAT"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                                HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                Background="{Binding BgQtb}">
+                            <TextBlock Text="{Binding TextQtb}"
+                                       HorizontalAlignment="Center" Padding="0,4"
+                                       Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Border>
 
                         <Border Grid.Row="1" Grid.Column="1" CornerRadius="4" Margin="20,2"
-                                HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="#C62828"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding CheckQmax}" Value="True">
-                                            <Setter Property="Background" Value="#2E7D32"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <TextBlock HorizontalAlignment="Center" Padding="0,4"
-                                       Foreground="White" FontWeight="Bold" FontSize="12">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="KHONG DAT"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CheckQmax}" Value="True">
-                                                <Setter Property="Text" Value="DAT"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                                HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                Background="{Binding BgQmax}">
+                            <TextBlock Text="{Binding TextQmax}"
+                                       HorizontalAlignment="Center" Padding="0,4"
+                                       Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Border>
 
                         <Border Grid.Row="1" Grid.Column="2" CornerRadius="4" Margin="20,2"
-                                HorizontalAlignment="Stretch" VerticalAlignment="Center">
-                            <Border.Style>
-                                <Style TargetType="Border">
-                                    <Setter Property="Background" Value="#C62828"/>
-                                    <Style.Triggers>
-                                        <DataTrigger Binding="{Binding CheckQmin}" Value="True">
-                                            <Setter Property="Background" Value="#2E7D32"/>
-                                        </DataTrigger>
-                                    </Style.Triggers>
-                                </Style>
-                            </Border.Style>
-                            <TextBlock HorizontalAlignment="Center" Padding="0,4"
-                                       Foreground="White" FontWeight="Bold" FontSize="12">
-                                <TextBlock.Style>
-                                    <Style TargetType="TextBlock">
-                                        <Setter Property="Text" Value="KHONG DAT"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CheckQmin}" Value="True">
-                                                <Setter Property="Text" Value="DAT"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </TextBlock.Style>
-                            </TextBlock>
+                                HorizontalAlignment="Stretch" VerticalAlignment="Center"
+                                Background="{Binding BgQmin}">
+                            <TextBlock Text="{Binding TextQmin}"
+                                       HorizontalAlignment="Center" Padding="0,4"
+                                       Foreground="White" FontWeight="Bold" FontSize="12"/>
                         </Border>
                     </Grid>
                 </GroupBox>
 
                 <!-- ================================================ -->
-                <!-- ROW 3: Chon thep X  |  Chon thep Y               -->
+                <!-- ROW 3: Chọn thép X  |  Chọn thép Y              -->
                 <!-- ================================================ -->
                 <Grid>
                     <Grid.ColumnDefinitions>
@@ -299,10 +232,10 @@
                         <ColumnDefinition Width="*"/>
                     </Grid.ColumnDefinitions>
 
-                    <!-- GROUP: Chon thep phuong X -->
+                    <!-- GROUP: Chọn thép phương X -->
                     <GroupBox Grid.Column="0">
                         <GroupBox.Header>
-                            <TextBlock Text="Chon thep phuong X" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                            <TextBlock Text="Chọn thép phương X" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                         </GroupBox.Header>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -311,65 +244,46 @@
                                 <ColumnDefinition Width="50"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asx yeu cau :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asx yêu cầu :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsxRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chon duong kinh :" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
                             <ComboBox  Grid.Row="1" Grid.Column="1"
                                        ItemsSource="{Binding DiameterOptions}"
                                        SelectedItem="{Binding DiaX}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoang cach :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="2" Grid.Column="1"
                                        Text="{Binding SpacingX, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asx thuc te :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asx thực tế :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsxActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <!-- Ket qua kiem tra thep X -->
-                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Background" Value="#C62828"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CheckAsx}" Value="True">
-                                                <Setter Property="Background" Value="#2E7D32"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <TextBlock HorizontalAlignment="Center" Padding="0,4"
-                                           Foreground="White" FontWeight="Bold" FontSize="12">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Text" Value="Asx KHONG DAT - Tang them thep"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding CheckAsx}" Value="True">
-                                                    <Setter Property="Text" Value="Asx DAT yeu cau"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
+                            <!-- Kết quả kiểm tra thép X -->
+                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
+                                    Background="{Binding BgAsx}">
+                                <TextBlock Text="{Binding TextAsx}"
+                                           HorizontalAlignment="Center" Padding="0,4"
+                                           Foreground="White" FontWeight="Bold" FontSize="12"/>
                             </Border>
                         </Grid>
                     </GroupBox>
 
-                    <!-- GROUP: Chon thep phuong Y -->
+                    <!-- GROUP: Chọn thép phương Y -->
                     <GroupBox Grid.Column="2">
                         <GroupBox.Header>
-                            <TextBlock Text="Chon thep phuong Y" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                            <TextBlock Text="Chọn thép phương Y" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                         </GroupBox.Header>
                         <Grid>
                             <Grid.ColumnDefinitions>
@@ -378,57 +292,38 @@
                                 <ColumnDefinition Width="50"/>
                             </Grid.ColumnDefinitions>
                             <Grid.RowDefinitions>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
-                                <RowDefinition Height="33"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
+                                <RowDefinition Height="29"/>
                             </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asy yeu cau :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asy yêu cầu :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsyRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chon duong kinh :" Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
                             <ComboBox  Grid.Row="1" Grid.Column="1"
                                        ItemsSource="{Binding DiameterOptions}"
                                        SelectedItem="{Binding DiaY}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoang cach :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="2" Grid.Column="1"
                                        Text="{Binding SpacingY, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asy thuc te :"  Style="{StaticResource FieldLabel}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asy thực tế :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsyActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
                             <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <!-- Ket qua kiem tra thep Y -->
-                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4">
-                                <Border.Style>
-                                    <Style TargetType="Border">
-                                        <Setter Property="Background" Value="#C62828"/>
-                                        <Style.Triggers>
-                                            <DataTrigger Binding="{Binding CheckAsy}" Value="True">
-                                                <Setter Property="Background" Value="#2E7D32"/>
-                                            </DataTrigger>
-                                        </Style.Triggers>
-                                    </Style>
-                                </Border.Style>
-                                <TextBlock HorizontalAlignment="Center" Padding="0,4"
-                                           Foreground="White" FontWeight="Bold" FontSize="12">
-                                    <TextBlock.Style>
-                                        <Style TargetType="TextBlock">
-                                            <Setter Property="Text" Value="Asy KHONG DAT - Tang them thep"/>
-                                            <Style.Triggers>
-                                                <DataTrigger Binding="{Binding CheckAsy}" Value="True">
-                                                    <Setter Property="Text" Value="Asy DAT yeu cau"/>
-                                                </DataTrigger>
-                                            </Style.Triggers>
-                                        </Style>
-                                    </TextBlock.Style>
-                                </TextBlock>
+                            <!-- Kết quả kiểm tra thép Y -->
+                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
+                                    Background="{Binding BgAsy}">
+                                <TextBlock Text="{Binding TextAsy}"
+                                           HorizontalAlignment="Center" Padding="0,4"
+                                           Foreground="White" FontWeight="Bold" FontSize="12"/>
                             </Border>
                         </Grid>
                     </GroupBox>
@@ -440,8 +335,8 @@
         <!-- ================================================ -->
         <!-- BUTTONS                                           -->
         <!-- ================================================ -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,8,0,0">
-            <Button Width="80" Height="34" Margin="0,0,8,0" Cursor="Hand"
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+            <Button Width="80" Height="30" Margin="0,0,8,0" Cursor="Hand"
                     IsDefault="True" Command="{Binding OkCommand}">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
@@ -453,12 +348,12 @@
                     </ControlTemplate>
                 </Button.Template>
             </Button>
-            <Button Width="80" Height="34" Cursor="Hand"
+            <Button Width="80" Height="30" Cursor="Hand"
                     IsCancel="True" Command="{Binding CancelCommand}">
                 <Button.Template>
                     <ControlTemplate TargetType="Button">
                         <Border Background="#C62828" CornerRadius="4" Padding="10,0">
-                            <TextBlock Text="Cancel" Foreground="White"
+                            <TextBlock Text="Hủy" Foreground="White"
                                        FontWeight="Bold" FontSize="13"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                         </Border>

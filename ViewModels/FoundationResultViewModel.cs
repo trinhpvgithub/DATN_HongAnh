@@ -1,102 +1,138 @@
 using System;
 using System.Collections.Generic;
+using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using Color = System.Windows.Media.Color;
 
 namespace FoundationDesigner.ViewModels
 {
-    public sealed partial class FoundationResultViewModel : ObservableObject
-    {
-        // ============================================================
-        // Ket qua tinh toan
-        // ============================================================
-        [ObservableProperty] private double _r;              // suc chiu tai nen R   (kPa)
-        [ObservableProperty] private double _qMax;           // ap luc max            (kPa)
-        [ObservableProperty] private double _qMin;           // ap luc min            (kPa)
-        [ObservableProperty] private double _qTb;            // ap luc trung binh     (kPa)
-        [ObservableProperty] private double _foundationB;    // chieu rong mong B     (m)
-        [ObservableProperty] private double _foundationL;    // chieu dai mong L      (m)
-        [ObservableProperty] private double _foundationH;    // chieu cao mong h      (m)
-        [ObservableProperty] private double _asxRequired;    // Asx yeu cau           (mm2/m)
-        [ObservableProperty] private double _asyRequired;    // Asy yeu cau           (mm2/m)
+	public sealed partial class FoundationResultViewModel : ObservableObject
+	{
+		private static readonly SolidColorBrush GreenBrush = new(Color.FromRgb(46, 125, 50));
+		private static readonly SolidColorBrush RedBrush = new(Color.FromRgb(198, 40, 40));
 
-        // ---- Kiem tra dieu kien nen ----
-        public bool CheckQtb  => QTb  <= R;
-        public bool CheckQmax => QMax <= 1.2 * R;
-        public bool CheckQmin => QMin >= 0;
+		// ============================================================
+		// Ket qua tinh toan
+		// ============================================================
+		[ObservableProperty] private double _r;              // suc chiu tai nen R   (kPa)
+		[ObservableProperty] private double _qMax;           // ap luc max            (kPa)
+		[ObservableProperty] private double _qMin;           // ap luc min            (kPa)
+		[ObservableProperty] private double _qTb;            // ap luc trung binh     (kPa)
+		[ObservableProperty] private double _foundationB;    // chieu rong mong B     (m)
+		[ObservableProperty] private double _foundationL;    // chieu dai mong L      (m)
+		[ObservableProperty] private double _foundationH;    // chieu cao mong h      (m)
+		[ObservableProperty] private double _asxRequired;    // Asx yeu cau           (mm2/m)
+		[ObservableProperty] private double _asyRequired;    // Asy yeu cau           (mm2/m)
 
-        partial void OnRChanged(double value)
-        {
-            OnPropertyChanged(nameof(CheckQtb));
-            OnPropertyChanged(nameof(CheckQmax));
-        }
-        partial void OnQTbChanged(double value)  => OnPropertyChanged(nameof(CheckQtb));
-        partial void OnQMaxChanged(double value)  => OnPropertyChanged(nameof(CheckQmax));
-        partial void OnQMinChanged(double value)  => OnPropertyChanged(nameof(CheckQmin));
+		// ---- Kiem tra dieu kien nen ----
+		public bool CheckQtb => QTb <= R;
+		public bool CheckQmax => QMax <= 1.2 * R;
+		public bool CheckQmin => QMin >= 0;
 
-        // ============================================================
-        // Chon thep
-        // ============================================================
-        private static readonly Dictionary<string, double> BarArea = new()
-        {
-            ["φ10"] = 78.54,
-            ["φ12"] = 113.10,
-            ["φ14"] = 153.94,
-            ["φ16"] = 201.06,
-            ["φ18"] = 254.47,
-            ["φ20"] = 314.16,
-            ["φ22"] = 380.13,
-            ["φ25"] = 490.87,
-            ["φ28"] = 615.75,
-            ["φ32"] = 804.25,
-        };
+		public string TextQtb => CheckQtb ? "ĐẠT" : "KHÔNG ĐẠT";
+		public string TextQmax => CheckQmax ? "ĐẠT" : "KHÔNG ĐẠT";
+		public string TextQmin => CheckQmin ? "ĐẠT" : "KHÔNG ĐẠT";
+		public SolidColorBrush BgQtb => CheckQtb ? GreenBrush : RedBrush;
+		public SolidColorBrush BgQmax => CheckQmax ? GreenBrush : RedBrush;
+		public SolidColorBrush BgQmin => CheckQmin ? GreenBrush : RedBrush;
 
-        public IReadOnlyList<string> DiameterOptions { get; } =
-            new[] { "φ10", "φ12", "φ14", "φ16", "φ18", "φ20", "φ22", "φ25", "φ28", "φ32" };
+		partial void OnRChanged(double value)
+		{
+			OnPropertyChanged(nameof(CheckQtb)); OnPropertyChanged(nameof(TextQtb)); OnPropertyChanged(nameof(BgQtb));
+			OnPropertyChanged(nameof(CheckQmax)); OnPropertyChanged(nameof(TextQmax)); OnPropertyChanged(nameof(BgQmax));
+		}
+		partial void OnQTbChanged(double value)
+		{
+			OnPropertyChanged(nameof(CheckQtb)); OnPropertyChanged(nameof(TextQtb)); OnPropertyChanged(nameof(BgQtb));
+		}
+		partial void OnQMaxChanged(double value)
+		{
+			OnPropertyChanged(nameof(CheckQmax)); OnPropertyChanged(nameof(TextQmax)); OnPropertyChanged(nameof(BgQmax));
+		}
+		partial void OnQMinChanged(double value)
+		{
+			OnPropertyChanged(nameof(CheckQmin)); OnPropertyChanged(nameof(TextQmin)); OnPropertyChanged(nameof(BgQmin));
+		}
 
-        // ---- Phuong X ----
-        [ObservableProperty] private string? _diaX = "φ12";
-        [ObservableProperty] private double  _spacingX = 150;   // mm
-        [ObservableProperty] private double  _asxActual;        // mm2/m (tu tinh)
+		// ============================================================
+		// Chon thep
+		// ============================================================
+		private static readonly Dictionary<string, double> BarArea = new()
+		{
+			["φ10"] = 78.54,
+			["φ12"] = 113.10,
+			["φ14"] = 153.94,
+			["φ16"] = 201.06,
+			["φ18"] = 254.47,
+			["φ20"] = 314.16,
+			["φ22"] = 380.13,
+			["φ25"] = 490.87,
+			["φ28"] = 615.75,
+			["φ32"] = 804.25,
+		};
 
-        // ---- Phuong Y ----
-        [ObservableProperty] private string? _diaY = "φ12";
-        [ObservableProperty] private double  _spacingY = 150;
-        [ObservableProperty] private double  _asyActual;
+		public IReadOnlyList<string> DiameterOptions { get; } =
+			new[] { "φ10", "φ12", "φ14", "φ16", "φ18", "φ20", "φ22", "φ25", "φ28", "φ32" };
 
-        public bool CheckAsx => AsxActual >= AsxRequired;
-        public bool CheckAsy => AsyActual >= AsyRequired;
+		// ---- Phuong X ----
+		[ObservableProperty] private string? _diaX = "φ12";
+		[ObservableProperty] private double _spacingX = 150;   // mm
+		[ObservableProperty] private double _asxActual;        // mm2/m (tu tinh)
 
-        partial void OnDiaXChanged(string? value)    => UpdateAsxActual();
-        partial void OnSpacingXChanged(double value)  => UpdateAsxActual();
-        partial void OnDiaYChanged(string? value)    => UpdateAsyActual();
-        partial void OnSpacingYChanged(double value)  => UpdateAsyActual();
-        partial void OnAsxRequiredChanged(double value) => OnPropertyChanged(nameof(CheckAsx));
-        partial void OnAsyRequiredChanged(double value) => OnPropertyChanged(nameof(CheckAsy));
+		// ---- Phuong Y ----
+		[ObservableProperty] private string? _diaY = "φ12";
+		[ObservableProperty] private double _spacingY = 150;
+		[ObservableProperty] private double _asyActual;
 
-        private void UpdateAsxActual()
-        {
-            if (DiaX is not null && BarArea.TryGetValue(DiaX, out var a) && SpacingX > 0)
-                AsxActual = Math.Round(a / SpacingX * 1000, 1);
-            OnPropertyChanged(nameof(CheckAsx));
-        }
+		public bool CheckAsx => AsxActual >= AsxRequired;
+		public bool CheckAsy => AsyActual >= AsyRequired;
 
-        private void UpdateAsyActual()
-        {
-            if (DiaY is not null && BarArea.TryGetValue(DiaY, out var a) && SpacingY > 0)
-                AsyActual = Math.Round(a / SpacingY * 1000, 1);
-            OnPropertyChanged(nameof(CheckAsy));
-        }
+		public string TextAsx => CheckAsx ? "Asx ĐẠT yêu cầu" : "Asx KHÔNG ĐẠT";
+		public string TextAsy => CheckAsy ? "Asy ĐẠT yêu cầu" : "Asy KHÔNG ĐẠT";
+		public SolidColorBrush BgAsx => CheckAsx ? GreenBrush : RedBrush;
+		public SolidColorBrush BgAsy => CheckAsy ? GreenBrush : RedBrush;
 
-        // ============================================================
-        // Dialog commands
-        // ============================================================
-        public Action<bool?>? RequestClose { get; set; }
+		partial void OnDiaXChanged(string? value) => UpdateAsxActual();
+		partial void OnSpacingXChanged(double value) => UpdateAsxActual();
+		partial void OnDiaYChanged(string? value) => UpdateAsyActual();
+		partial void OnSpacingYChanged(double value) => UpdateAsyActual();
+		partial void OnAsxRequiredChanged(double value) => NotifyAsx();
+		partial void OnAsyRequiredChanged(double value) => NotifyAsy();
 
-        [RelayCommand]
-        private void Ok() => RequestClose?.Invoke(true);
+		private void UpdateAsxActual()
+		{
+			if (DiaX is not null && BarArea.TryGetValue(DiaX, out var a) && SpacingX > 0)
+				AsxActual = Math.Round(a / SpacingX * 1000, 1);
+			NotifyAsx();
+		}
 
-        [RelayCommand]
-        private void Cancel() => RequestClose?.Invoke(false);
-    }
+		private void UpdateAsyActual()
+		{
+			if (DiaY is not null && BarArea.TryGetValue(DiaY, out var a) && SpacingY > 0)
+				AsyActual = Math.Round(a / SpacingY * 1000, 1);
+			NotifyAsy();
+		}
+
+		private void NotifyAsx()
+		{
+			OnPropertyChanged(nameof(CheckAsx)); OnPropertyChanged(nameof(TextAsx)); OnPropertyChanged(nameof(BgAsx));
+		}
+
+		private void NotifyAsy()
+		{
+			OnPropertyChanged(nameof(CheckAsy)); OnPropertyChanged(nameof(TextAsy)); OnPropertyChanged(nameof(BgAsy));
+		}
+
+		// ============================================================
+		// Dialog commands
+		// ============================================================
+		public Action<bool?>? RequestClose { get; set; }
+
+		[RelayCommand]
+		private void Ok() => RequestClose?.Invoke(true);
+
+		[RelayCommand]
+		private void Cancel() => RequestClose?.Invoke(false);
+	}
 }

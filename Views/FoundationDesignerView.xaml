@@ -8,17 +8,17 @@
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
-    Title="Tinh Toan Mong Don"
-    Height="680"
-    Width="920"
+    Title="Tính Toán Móng Đơn"
+    Width="720"
+    SizeToContent="Height"
     Background="#F0F2F5">
 
     <Window.Resources>
 
         <!-- GroupBox header style -->
         <Style TargetType="GroupBox">
-            <Setter Property="Margin" Value="0,0,0,8"/>
-            <Setter Property="Padding" Value="10,6,10,10"/>
+            <Setter Property="Margin" Value="0,0,0,5"/>
+            <Setter Property="Padding" Value="8,4,8,8"/>
             <Setter Property="BorderBrush" Value="#1565C0"/>
             <Setter Property="BorderThickness" Value="1.5"/>
             <Setter Property="Background" Value="White"/>
@@ -33,7 +33,7 @@
 
         <!-- Input TextBox -->
         <Style TargetType="TextBox">
-            <Setter Property="Height" Value="28"/>
+            <Setter Property="Height" Value="26"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Padding" Value="6,0"/>
             <Setter Property="FontSize" Value="12"/>
@@ -60,7 +60,7 @@
 
         <!-- ComboBox -->
         <Style TargetType="ComboBox">
-            <Setter Property="Height" Value="28"/>
+            <Setter Property="Height" Value="26"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="FontSize" Value="12"/>
             <Setter Property="BorderBrush" Value="#B0BEC5"/>
@@ -68,23 +68,20 @@
 
     </Window.Resources>
 
-    <Grid Margin="12,10,12,10">
+    <Grid Margin="10,8,10,8">
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="*"/>
             <ColumnDefinition Width="10"/>
             <ColumnDefinition Width="295"/>
         </Grid.ColumnDefinitions>
-
-        <!-- ============================================================ -->
-        <!-- LEFT PANEL: 3 input groups                                    -->
-        <!-- ============================================================ -->
+        
         <ScrollViewer Grid.Column="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
                 <!-- GROUP 1: TAI TRONG TAI CHAN COT -->
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Tai trong tai chan cot (tieu chuan)"
+                        <TextBlock Text="Tải trọng tại chân cột (tiêu chuẩn)"
                                    FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                     </GroupBox.Header>
                     <Grid>
@@ -94,30 +91,30 @@
                             <ColumnDefinition Width="55"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Luc doc N&#x2080;tc :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Lực dọc N&#x2080;tc :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding No,  UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Mo men Mx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Mô men Mx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding Mxo, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="kN.m" Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Mo men My&#x2080;tc :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Mô men My&#x2080;tc :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding Myo, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="2" Grid.Column="2" Text="kN.m" Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Luc ngang Qx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Lực ngang Qx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding Qxo, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="3" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Luc ngang Qy&#x2080;tc :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Lực ngang Qy&#x2080;tc :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding Qyo, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="4" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
                     </Grid>
@@ -126,7 +123,7 @@
                 <!-- GROUP 2: THONG SO DIA CHAT -->
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Thong so dia chat"
+                        <TextBlock Text="Thông số địa chất"
                                    FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                     </GroupBox.Header>
                     <Grid>
@@ -136,30 +133,30 @@
                             <ColumnDefinition Width="55"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
                         </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chieu sau dat mong hm :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding Hm,       UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="m"      Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Dung trong dat &#x3B3; :"      Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Dung trọng đất &#x3B3; :"      Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding GammaDat, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Luc dinh c :"      Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Lực dính c :"      Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding LinhDinh, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="2" Grid.Column="2" Text="kPa"    Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Goc ma sat trong &#x3C6; :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Góc ma sát trong &#x3C6; :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding GocMaSat, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="3" Grid.Column="2" Text="&#xB0;"  Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Dung trong tb &#x3B3;tb :"   Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Dung trọng tb &#x3B3;tb :"   Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding GammaTb,  UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="4" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
                     </Grid>
@@ -168,7 +165,7 @@
                 <!-- GROUP 3: THONG TIN VAT LIEU -->
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Thong tin vat lieu"
+                        <TextBlock Text="Thông tin vật liệu"
                                    FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                     </GroupBox.Header>
                     <Grid>
@@ -178,26 +175,26 @@
                             <ColumnDefinition Width="55"/>
                         </Grid.ColumnDefinitions>
                         <Grid.RowDefinitions>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="10"/>
-                            <RowDefinition Height="34"/>
-                            <RowDefinition Height="34"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="8"/>
+                            <RowDefinition Height="30"/>
+                            <RowDefinition Height="30"/>
                         </Grid.RowDefinitions>
 
                         <!-- Be tong -->
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Cap do ben be tong :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Cấp độ bền bê tông :" Style="{StaticResource InputLabel}"/>
                         <ComboBox  Grid.Row="0" Grid.Column="1"
                                    ItemsSource="{Binding CapBeTongOptions}"
                                    SelectedItem="{Binding CapBeTong}"/>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Rb (chiu nen) :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Rb (chịu nén) :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding Rb, StringFormat=N2}"
                                    Style="{StaticResource ReadOnlyBox}"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="MPa" Style="{StaticResource UnitLabel}"/>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Rbt (chiu keo) :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Rbt (chịu kéo) :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding Rbt, StringFormat=N2}"
                                    Style="{StaticResource ReadOnlyBox}"/>
                         <TextBlock Grid.Row="2" Grid.Column="2" Text="MPa" Style="{StaticResource UnitLabel}"/>
@@ -206,12 +203,12 @@
                         <Separator Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,4"/>
 
                         <!-- Cot thep -->
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Loai cot thep :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Loại cốt thép :" Style="{StaticResource InputLabel}"/>
                         <ComboBox  Grid.Row="4" Grid.Column="1"
                                    ItemsSource="{Binding LoaiThepOptions}"
                                    SelectedItem="{Binding LoaiThep}"/>
 
-                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Rs (chiu keo) :" Style="{StaticResource InputLabel}"/>
+                        <TextBlock Grid.Row="5" Grid.Column="0" Text="Rs (chịu kéo) :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="5" Grid.Column="1" Text="{Binding Rs, StringFormat=N0}"
                                    Style="{StaticResource ReadOnlyBox}"/>
                         <TextBlock Grid.Row="5" Grid.Column="2" Text="MPa" Style="{StaticResource UnitLabel}"/>
@@ -219,12 +216,13 @@
                 </GroupBox>
 
                 <!-- BUTTONS -->
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,4,0,0">
-                    <Button Width="110" Height="34" Margin="0,0,8,0" Cursor="Hand">
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,3,0,0">
+                    <Button Width="100" Height="30" Margin="0,0,8,0" Cursor="Hand"
+                            Command="{Binding CalculateCommand}">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border Background="#1565C0" CornerRadius="4" Padding="10,0">
-                                    <TextBlock Text="Tinh toan" Foreground="White"
+                                    <TextBlock Text="Tính toán" Foreground="White"
                                                FontWeight="Bold" FontSize="13"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
@@ -232,7 +230,7 @@
                             </ControlTemplate>
                         </Button.Template>
                     </Button>
-                    <Button Width="80" Height="34" Margin="0,0,8,0" Cursor="Hand"
+                    <Button Width="75" Height="30" Margin="0,0,8,0" Cursor="Hand"
                             IsDefault="True" Command="{Binding OkCommand}">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
@@ -245,12 +243,12 @@
                             </ControlTemplate>
                         </Button.Template>
                     </Button>
-                    <Button Width="80" Height="34" Cursor="Hand"
+                    <Button Width="75" Height="30" Cursor="Hand"
                             IsCancel="True" Command="{Binding CancelCommand}">
                         <Button.Template>
                             <ControlTemplate TargetType="Button">
                                 <Border Background="#C62828" CornerRadius="4" Padding="10,0">
-                                    <TextBlock Text="Cancel" Foreground="White"
+                                    <TextBlock Text="Hủy" Foreground="White"
                                                FontWeight="Bold" FontSize="13"
                                                HorizontalAlignment="Center"
                                                VerticalAlignment="Center"/>
@@ -262,125 +260,17 @@
 
             </StackPanel>
         </ScrollViewer>
-
-        <!-- ============================================================ -->
-        <!-- RIGHT PANEL: Illustration                                     -->
-        <!-- ============================================================ -->
         <Border Grid.Column="2"
+                VerticalAlignment="Top"
                 Background="White"
                 BorderBrush="#B0BEC5"
                 BorderThickness="1.5"
-                CornerRadius="6">
-            <StackPanel VerticalAlignment="Center">
-
-                <TextBlock Text="So do mong don"
-                           FontWeight="Bold" FontSize="13"
-                           Foreground="#1565C0"
-                           HorizontalAlignment="Center"
-                           Margin="0,12,0,8"/>
-
-                <!-- Foundation illustration (WPF Canvas) -->
-                <Canvas Width="260" Height="430"
-                        HorizontalAlignment="Center"
-                        Margin="0,0,0,8">
-
-                    <!-- Sky background -->
-                    <Rectangle Canvas.Left="0" Canvas.Top="0"
-                                Width="260" Height="118"
-                                Fill="#E3F2FD"/>
-
-                    <!-- Soil background -->
-                    <Rectangle Canvas.Left="0" Canvas.Top="118"
-                                Width="260" Height="312"
-                                Fill="#C8A97E"/>
-
-                    <!-- Soil hatching lines (left of foundation) -->
-                    <Line X1="0"  Y1="130" X2="14" Y2="118" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="0"  Y1="150" X2="32" Y2="118" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="0"  Y1="170" X2="50" Y2="118" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="0"  Y1="190" X2="50" Y2="140" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="0"  Y1="210" X2="50" Y2="160" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <!-- right side -->
-                    <Line X1="210" Y1="118" X2="260" Y2="168" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="210" Y1="138" X2="260" Y2="188" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="210" Y1="158" X2="260" Y2="208" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <!-- below foundation -->
-                    <Line X1="28"  Y1="332" X2="48"  Y2="312" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="28"  Y1="352" X2="68"  Y2="312" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="28"  Y1="372" X2="88"  Y2="312" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="48"  Y1="392" X2="148" Y2="312" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="108" Y1="392" X2="208" Y2="312" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="168" Y1="392" X2="238" Y2="322" Stroke="#A08060" StrokeThickness="0.7"/>
-                    <Line X1="228" Y1="392" X2="238" Y2="382" Stroke="#A08060" StrokeThickness="0.7"/>
-
-                    <!-- Column above ground -->
-                    <Rectangle Canvas.Left="108" Canvas.Top="20"
-                                Width="44" Height="98"
-                                Fill="#607D8B" Stroke="#455A64" StrokeThickness="1.5"/>
-
-                    <!-- Column below ground (stub) -->
-                    <Rectangle Canvas.Left="108" Canvas.Top="118"
-                                Width="44" Height="88"
-                                Fill="#546E7A" Stroke="#455A64" StrokeThickness="1.5"/>
-
-                    <!-- Foundation body (trapezoid) -->
-                    <Polygon Points="46,206 214,206 238,312 22,312"
-                             Fill="#78909C" Stroke="#455A64" StrokeThickness="1.5"/>
-
-                    <!-- Ground level dashed line -->
-                    <Line X1="0" Y1="118" X2="260" Y2="118"
-                          Stroke="#5D4037" StrokeThickness="1.8"
-                          StrokeDashArray="6,3"/>
-
-                    <!-- Load arrow (N) pointing down -->
-                    <Line X1="130" Y1="2" X2="130" Y2="14"
-                          Stroke="#C62828" StrokeThickness="2.5"/>
-                    <Polygon Points="123,11 137,11 130,20"
-                             Fill="#C62828"/>
-                    <TextBlock Canvas.Left="137" Canvas.Top="1"
-                               Text="N&#x2080;tc" Foreground="#C62828"
-                               FontSize="11" FontWeight="Bold"/>
-
-                    <!-- Ground level label -->
-                    <TextBlock Canvas.Left="165" Canvas.Top="105"
-                               Text="Mat dat" FontSize="9"
-                               Foreground="#5D4037" FontWeight="SemiBold"/>
-
-                    <!-- hm dimension line (left side) -->
-                    <Line X1="28" Y1="118" X2="28" Y2="206"
-                          Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <!-- ticks -->
-                    <Line X1="22" Y1="118" X2="34" Y2="118" Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <Line X1="22" Y1="206" X2="34" Y2="206" Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <!-- label -->
-                    <TextBlock Canvas.Left="4" Canvas.Top="152"
-                               Text="hm" FontSize="11" FontWeight="Bold"
-                               Foreground="#1565C0"/>
-
-                    <!-- B dimension line (bottom) -->
-                    <Line X1="22" Y1="325" X2="238" Y2="325"
-                          Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <!-- ticks -->
-                    <Line X1="22"  Y1="319" X2="22"  Y2="331" Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <Line X1="238" Y1="319" X2="238" Y2="331" Stroke="#1565C0" StrokeThickness="1.2"/>
-                    <!-- label -->
-                    <TextBlock Canvas.Left="122" Canvas.Top="329"
-                               Text="B" FontSize="11" FontWeight="Bold"
-                               Foreground="#1565C0"/>
-
-                    <!-- L note -->
-                    <TextBlock Canvas.Left="55" Canvas.Top="350"
-                               Text="(chieu L vuong goc mat phang)"
-                               FontSize="8.5" Foreground="#78909C"/>
-
-                    <!-- Column width annotation -->
-                    <TextBlock Canvas.Left="110" Canvas.Top="55"
-                               Text="bc x lc" FontSize="8.5"
-                               Foreground="White" FontStyle="Italic"/>
-
-                </Canvas>
-
-            </StackPanel>
+                CornerRadius="6"
+                Padding="6">
+            <Image Source="/FoundationDesigner;component/Resources/image/foundation.png"
+                   Width="260"
+                   HorizontalAlignment="Center"
+                   Stretch="Uniform"/>
         </Border>
 
     </Grid>
