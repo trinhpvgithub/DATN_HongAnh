@@ -3,12 +3,23 @@ using System.Collections.Generic;
 using System.Windows.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FoundationDesigner.Models;
 using Color = System.Windows.Media.Color;
 
 namespace FoundationDesigner.ViewModels
 {
 	public sealed partial class FoundationResultViewModel : ObservableObject
 	{
+		public FoundationResultViewModel(FoundationPickInfo pickInfo, FoundationDesignerViewModel inputs)
+		{
+			// Thực hiện tính toán, kết quả ghi vào các property của class này
+			FoundationCalculator.Calculate(pickInfo, inputs, this);
+
+			// Khởi tạo thép thực tế với giá trị mặc định (φ12@150)
+			UpdateAsxActual();
+			UpdateAsyActual();
+		}
+
 		private static readonly SolidColorBrush GreenBrush = new(Color.FromRgb(46, 125, 50));
 		private static readonly SolidColorBrush RedBrush = new(Color.FromRgb(198, 40, 40));
 

@@ -1,4 +1,5 @@
 ﻿using Autodesk.Revit.Attributes;
+using Autodesk.Revit.UI.Selection;
 using FoundationDesigner.ViewModels;
 using FoundationDesigner.Views;
 using Nice3point.Revit.Toolkit.External;
@@ -14,9 +15,38 @@ namespace FoundationDesigner.Commands
     {
         public override void Execute()
         {
-            var viewModel = new FoundationDesignerViewModel();
-            var view = new FoundationDesignerView(viewModel);
-            view.ShowDialog();
+            // Bước 1: Pick móng trong Revit
+            Reference pickedRef;
+            try
+            {
+                pickedRef = UiDocument.Selection.PickObject(
+                    ObjectType.Element,
+                    new FoundationSelectionFilter(),
+                    "Chọn móng đơn cần tính toán");
+            }
+            catch (Autodesk.Revit.Exceptions.OperationCanceledException)
+            {
+                return;
+            }
+
+            // Bước 2: Trích xuất kích thước từ element được chọn
+            var element = Document.GetElement(pickedRef);
+            var pickInfo = FoundationExtractor.Extract(Document, element);
+
+            // Bước 3: Hiển thị dialog thông tin móng và cột
+            var infoVm = new FoundationInfoViewModel(pickInfo);
+            var infoView = new FoundationInfoView(infoVm);
+            if (infoView.ShowDialog() != true) return;
+
+            // Lấy lại info (user có thể đã chỉnh sửa)
+            var confirmedInfo = infoVm.ToPickInfo();
+
+            // Bước 4: Hiển thị dialog nhập tải trọng
+            var designerVm = new FoundationDesignerViewModel(confirmedInfo);
+            var designerView = new FoundationDesignerView(designerVm);
+            designerView.ShowDialog();
+
+            // Bước 5: Kết quả được mở từ nút "Tính toán" bên trong designerView
         }
     }
 }

@@ -197,12 +197,9 @@
                         <TextBlock Grid.Row="2" Grid.Column="0" Text="Rbt (chịu kéo) :" Style="{StaticResource InputLabel}"/>
                         <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding Rbt, StringFormat=N2}"
                                    Style="{StaticResource ReadOnlyBox}"/>
-                        <TextBlock Grid.Row="2" Grid.Column="2" Text="MPa" Style="{StaticResource UnitLabel}"/>
+                  <TextBlock Grid.Row="2" Grid.Column="2" Text="MPa" Style="{StaticResource UnitLabel}"/>
 
-                        <!-- Separator -->
-                        <Separator Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="3" Margin="0,4"/>
-
-                        <!-- Cot thep -->
+                  <!-- Cot thep -->
                         <TextBlock Grid.Row="4" Grid.Column="0" Text="Loại cốt thép :" Style="{StaticResource InputLabel}"/>
                         <ComboBox  Grid.Row="4" Grid.Column="1"
                                    ItemsSource="{Binding LoaiThepOptions}"

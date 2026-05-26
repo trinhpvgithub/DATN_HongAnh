@@ -2,12 +2,20 @@ using System;
 using System.Collections.Generic;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FoundationDesigner.Models;
 using FoundationDesigner.Views;
 
 namespace FoundationDesigner.ViewModels
 {
 	public sealed partial class FoundationDesignerViewModel : ObservableObject
 	{
+		private readonly FoundationPickInfo _pickInfo;
+
+		public FoundationDesignerViewModel(FoundationPickInfo pickInfo)
+		{
+			_pickInfo = pickInfo;
+		}
+
 
 
 		// ============================================================
@@ -54,7 +62,7 @@ namespace FoundationDesigner.ViewModels
 		[RelayCommand]
 		private void Calculate()
 		{
-			var resultVm = new FoundationResultViewModel();
+			var resultVm = new FoundationResultViewModel(_pickInfo, this);
 
 			var resultView = new FoundationResultView(resultVm);
 			resultView.ShowDialog();
