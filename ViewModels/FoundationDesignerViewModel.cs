@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Autodesk.Revit.DB;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using FoundationDesigner.Models;
@@ -10,10 +11,16 @@ namespace FoundationDesigner.ViewModels
 	public sealed partial class FoundationDesignerViewModel : ObservableObject
 	{
 		private readonly FoundationPickInfo _pickInfo;
+		private readonly Document?          _revitDoc;
+		private readonly ElementId?         _foundationId;
 
-		public FoundationDesignerViewModel(FoundationPickInfo pickInfo)
+		public FoundationDesignerViewModel(FoundationPickInfo pickInfo,
+		                                   Document?          revitDoc     = null,
+		                                   ElementId?         foundationId = null)
 		{
-			_pickInfo = pickInfo;
+			_pickInfo     = pickInfo;
+			_revitDoc     = revitDoc;
+			_foundationId = foundationId;
 		}
 
 
@@ -62,7 +69,7 @@ namespace FoundationDesigner.ViewModels
 		[RelayCommand]
 		private void Calculate()
 		{
-			var resultVm = new FoundationResultViewModel(_pickInfo, this);
+			var resultVm = new FoundationResultViewModel(_pickInfo, this, _revitDoc, _foundationId);
 
 			var resultView = new FoundationResultView(resultVm);
 			resultView.ShowDialog();

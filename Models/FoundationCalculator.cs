@@ -105,6 +105,10 @@ namespace FoundationDesigner.Models
 			double H = Math.Max(RoundUp(h0_req + CoverM, 0.05), Math.Max(H0, 0.30));
 
 			// ── Ghi kết quả kiểm tra nền ─────────────────────────────────
+			res.ColumnB = bc;
+			res.ColumnH = hc;
+			res.Hm      = hm;
+
 			res.R = Math.Round(R, 2);
 			res.QTb = Math.Round(qtb, 2);
 			res.QMax = Math.Round(qmax, 2);

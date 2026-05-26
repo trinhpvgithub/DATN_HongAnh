@@ -1,8 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Windows;
 using System.Windows.Media;
+using Autodesk.Revit.DB;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using FoundationDesigner.Commands;
 using FoundationDesigner.Models;
 using Color = System.Windows.Media.Color;
 
@@ -10,8 +13,17 @@ namespace FoundationDesigner.ViewModels
 {
 	public sealed partial class FoundationResultViewModel : ObservableObject
 	{
-		public FoundationResultViewModel(FoundationPickInfo pickInfo, FoundationDesignerViewModel inputs)
+		private readonly Document?  _revitDoc;
+		private readonly ElementId? _foundationId;
+
+		public FoundationResultViewModel(FoundationPickInfo          pickInfo,
+		                                 FoundationDesignerViewModel inputs,
+		                                 Document?                   revitDoc     = null,
+		                                 ElementId?                  foundationId = null)
 		{
+			_revitDoc     = revitDoc;
+			_foundationId = foundationId;
+
 			// Thực hiện tính toán, kết quả ghi vào các property của class này
 			FoundationCalculator.Calculate(pickInfo, inputs, this);
 
@@ -21,7 +33,7 @@ namespace FoundationDesigner.ViewModels
 		}
 
 		private static readonly SolidColorBrush GreenBrush = new(Color.FromRgb(46, 125, 50));
-		private static readonly SolidColorBrush RedBrush = new(Color.FromRgb(198, 40, 40));
+		private static readonly SolidColorBrush RedBrush   = new(Color.FromRgb(198, 40, 40));
 
 		// ============================================================
 		// Ket qua tinh toan
@@ -36,26 +48,31 @@ namespace FoundationDesigner.ViewModels
 		[ObservableProperty] private double _asxRequired;    // Asx yeu cau           (mm2/m)
 		[ObservableProperty] private double _asyRequired;    // Asy yeu cau           (mm2/m)
 
+		// Thong so hinh hoc (dung de ve thep va thong tin)
+		[ObservableProperty] private double _columnB;        // chieu rong cot        (m)
+		[ObservableProperty] private double _columnH;        // chieu cao cot         (m)
+		[ObservableProperty] private double _hm;             // chieu sau dat mong    (m)
+
 		// ---- Kiem tra dieu kien nen ----
-		public bool CheckQtb => QTb <= R;
+		public bool CheckQtb  => QTb  <= R;
 		public bool CheckQmax => QMax <= 1.2 * R;
 		public bool CheckQmin => QMin >= 0;
 
-		public string TextQtb => CheckQtb ? "ĐẠT" : "KHÔNG ĐẠT";
-		public string TextQmax => CheckQmax ? "ĐẠT" : "KHÔNG ĐẠT";
-		public string TextQmin => CheckQmin ? "ĐẠT" : "KHÔNG ĐẠT";
-		public SolidColorBrush BgQtb => CheckQtb ? GreenBrush : RedBrush;
-		public SolidColorBrush BgQmax => CheckQmax ? GreenBrush : RedBrush;
-		public SolidColorBrush BgQmin => CheckQmin ? GreenBrush : RedBrush;
+		public string         TextQtb  => CheckQtb  ? "ĐẠT" : "KHÔNG ĐẠT";
+		public string         TextQmax => CheckQmax ? "ĐẠT" : "KHÔNG ĐẠT";
+		public string         TextQmin => CheckQmin ? "ĐẠT" : "KHÔNG ĐẠT";
+		public SolidColorBrush BgQtb   => CheckQtb  ? GreenBrush : RedBrush;
+		public SolidColorBrush BgQmax  => CheckQmax ? GreenBrush : RedBrush;
+		public SolidColorBrush BgQmin  => CheckQmin ? GreenBrush : RedBrush;
 
 		partial void OnRChanged(double value)
 		{
-			OnPropertyChanged(nameof(CheckQtb)); OnPropertyChanged(nameof(TextQtb)); OnPropertyChanged(nameof(BgQtb));
+			OnPropertyChanged(nameof(CheckQtb));  OnPropertyChanged(nameof(TextQtb));  OnPropertyChanged(nameof(BgQtb));
 			OnPropertyChanged(nameof(CheckQmax)); OnPropertyChanged(nameof(TextQmax)); OnPropertyChanged(nameof(BgQmax));
 		}
 		partial void OnQTbChanged(double value)
 		{
-			OnPropertyChanged(nameof(CheckQtb)); OnPropertyChanged(nameof(TextQtb)); OnPropertyChanged(nameof(BgQtb));
+			OnPropertyChanged(nameof(CheckQtb));  OnPropertyChanged(nameof(TextQtb));  OnPropertyChanged(nameof(BgQtb));
 		}
 		partial void OnQMaxChanged(double value)
 		{
@@ -87,27 +104,26 @@ namespace FoundationDesigner.ViewModels
 			new[] { "φ10", "φ12", "φ14", "φ16", "φ18", "φ20", "φ22", "φ25", "φ28", "φ32" };
 
 		// ---- Phuong X ----
-		[ObservableProperty] private string? _diaX = "φ12";
-		[ObservableProperty] private double _spacingX = 150;   // mm
-		[ObservableProperty] private double _asxActual;        // mm2/m (tu tinh)
+		[ObservableProperty] private string? _diaX    = "φ12";
+		[ObservableProperty] private double  _spacingX = 150;   // mm
+		[ObservableProperty] private double  _asxActual;        // mm2/m (tu tinh)
 
 		// ---- Phuong Y ----
-		[ObservableProperty] private string? _diaY = "φ12";
-		[ObservableProperty] private double _spacingY = 150;
-		[ObservableProperty] private double _asyActual;
+		[ObservableProperty] private string? _diaY    = "φ12";
+		[ObservableProperty] private double  _spacingY = 150;
+		[ObservableProperty] private double  _asyActual;
 
-		public bool CheckAsx => AsxActual >= AsxRequired;
-		public bool CheckAsy => AsyActual >= AsyRequired;
+		public bool           CheckAsx => AsxActual >= AsxRequired;
+		public bool           CheckAsy => AsyActual >= AsyRequired;
+		public string         TextAsx  => CheckAsx ? "Asx ĐẠT yêu cầu" : "Asx KHÔNG ĐẠT";
+		public string         TextAsy  => CheckAsy ? "Asy ĐẠT yêu cầu" : "Asy KHÔNG ĐẠT";
+		public SolidColorBrush BgAsx   => CheckAsx ? GreenBrush : RedBrush;
+		public SolidColorBrush BgAsy   => CheckAsy ? GreenBrush : RedBrush;
 
-		public string TextAsx => CheckAsx ? "Asx ĐẠT yêu cầu" : "Asx KHÔNG ĐẠT";
-		public string TextAsy => CheckAsy ? "Asy ĐẠT yêu cầu" : "Asy KHÔNG ĐẠT";
-		public SolidColorBrush BgAsx => CheckAsx ? GreenBrush : RedBrush;
-		public SolidColorBrush BgAsy => CheckAsy ? GreenBrush : RedBrush;
-
-		partial void OnDiaXChanged(string? value) => UpdateAsxActual();
-		partial void OnSpacingXChanged(double value) => UpdateAsxActual();
-		partial void OnDiaYChanged(string? value) => UpdateAsyActual();
-		partial void OnSpacingYChanged(double value) => UpdateAsyActual();
+		partial void OnDiaXChanged(string? value)     => UpdateAsxActual();
+		partial void OnSpacingXChanged(double value)  => UpdateAsxActual();
+		partial void OnDiaYChanged(string? value)     => UpdateAsyActual();
+		partial void OnSpacingYChanged(double value)  => UpdateAsyActual();
 		partial void OnAsxRequiredChanged(double value) => NotifyAsx();
 		partial void OnAsyRequiredChanged(double value) => NotifyAsy();
 
@@ -133,6 +149,44 @@ namespace FoundationDesigner.ViewModels
 		private void NotifyAsy()
 		{
 			OnPropertyChanged(nameof(CheckAsy)); OnPropertyChanged(nameof(TextAsy)); OnPropertyChanged(nameof(BgAsy));
+		}
+
+		// ============================================================
+		// Ve thep – dat Rebar vao element mong trong Revit
+		// ============================================================
+		[RelayCommand]
+		private void Draw()
+		{
+			if (_revitDoc == null || _foundationId == null)
+			{
+				MessageBox.Show(
+					"Không có thông tin Revit để đặt thép.\nVui lòng chạy lại lệnh từ Revit.",
+					"Thông báo", MessageBoxButton.OK, MessageBoxImage.Information);
+				return;
+			}
+
+			using var tx = new Transaction(_revitDoc, "Đặt thép móng đơn");
+			try
+			{
+				tx.Start();
+				RebarPlacer.Place(_revitDoc, _foundationId, this);
+				tx.Commit();
+
+				MessageBox.Show(
+					$"Đặt thép thành công!\n\n" +
+					$"Thép X: {DiaX} @ {SpacingX:F0} mm  (Asx = {AsxActual:F0} mm²/m)\n" +
+					$"Thép Y: {DiaY} @ {SpacingY:F0} mm  (Asy = {AsyActual:F0} mm²/m)",
+					"Vẽ thép", MessageBoxButton.OK, MessageBoxImage.Information);
+
+				RequestClose?.Invoke(true);
+			}
+			catch (Exception ex)
+			{
+				if (tx.HasStarted()) tx.RollBack();
+				MessageBox.Show(
+					$"Lỗi khi đặt thép:\n{ex.Message}",
+					"Lỗi", MessageBoxButton.OK, MessageBoxImage.Error);
+			}
 		}
 
 		// ============================================================

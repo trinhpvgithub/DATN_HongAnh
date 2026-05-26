@@ -42,7 +42,9 @@ namespace FoundationDesigner.Commands
             var confirmedInfo = infoVm.ToPickInfo();
 
             // Bước 4: Hiển thị dialog nhập tải trọng
-            var designerVm = new FoundationDesignerViewModel(confirmedInfo);
+            // Truyền Document và ElementId để sau này dùng đặt thép vào Revit
+            var foundationId = element.Id;
+            var designerVm = new FoundationDesignerViewModel(confirmedInfo, Document, foundationId);
             var designerView = new FoundationDesignerView(designerVm);
             designerView.ShowDialog();
 
