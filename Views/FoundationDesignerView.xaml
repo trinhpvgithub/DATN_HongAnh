@@ -126,40 +126,103 @@
                         <TextBlock Text="Thông số địa chất"
                                    FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
                     </GroupBox.Header>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="155"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="55"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="30"/>
-                            <RowDefinition Height="30"/>
-                            <RowDefinition Height="30"/>
-                            <RowDefinition Height="30"/>
-                            <RowDefinition Height="30"/>
-                        </Grid.RowDefinitions>
+                    <StackPanel>
 
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding Hm,       UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBlock Grid.Row="0" Grid.Column="2" Text="m"      Style="{StaticResource UnitLabel}"/>
+                        <!-- Buttons Add / Remove layer -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
+                            <Button Width="90" Height="24" Margin="0,0,6,0" Cursor="Hand"
+                                    Command="{Binding AddLayerCommand}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="#1976D2" CornerRadius="3">
+                                            <TextBlock Text="+ Thêm lớp" Foreground="White" FontSize="11"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button Width="90" Height="24" Cursor="Hand"
+                                    Command="{Binding RemoveLayerCommand}">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border Background="#E53935" CornerRadius="3">
+                                            <TextBlock Text="- Xóa lớp" Foreground="White" FontSize="11"
+                                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
 
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Dung trọng đất &#x3B3; :"      Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding GammaDat, UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBlock Grid.Row="1" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
+                        <!-- DataGrid: danh sách lớp đất -->
+                        <DataGrid ItemsSource="{Binding SoilLayers}"
+                                  SelectedItem="{Binding SelectedSoilLayer}"
+                                  AutoGenerateColumns="False"
+                                  CanUserAddRows="False"
+                                  CanUserDeleteRows="False"
+                                  CanUserReorderColumns="False"
+                                  CanUserResizeRows="False"
+                                  CanUserSortColumns="False"
+                                  HeadersVisibility="Column"
+                                  GridLinesVisibility="All"
+                                  FontSize="12"
+                                  RowHeight="26"
+                                  BorderBrush="#B0BEC5"
+                                  BorderThickness="1"
+                                  Margin="0,0,0,6">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Lớp"      Binding="{Binding SoThuTu}"                                         IsReadOnly="True" Width="36"/>
+                                <DataGridTextColumn Header="Dày (m)"  Binding="{Binding ChieuDay, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="γ (kN/m³)" Binding="{Binding Gamma,   UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="c (kPa)"  Binding="{Binding LinhDinh, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="φ (°)"    Binding="{Binding GocMaSat, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
 
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Lực dính c :"      Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding LinhDinh, UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBlock Grid.Row="2" Grid.Column="2" Text="kPa"    Style="{StaticResource UnitLabel}"/>
+                        <!-- Input: chiều sâu đặt móng -->
+                        <Grid Margin="0,0,0,4">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="175"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="55"/>
+                            </Grid.ColumnDefinitions>
+                            <TextBlock Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
+                            <TextBox   Grid.Column="1" Text="{Binding Hm, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBlock Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
+                        </Grid>
 
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Góc ma sát trong &#x3C6; :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding GocMaSat, UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBlock Grid.Row="3" Grid.Column="2" Text="&#xB0;"  Style="{StaticResource UnitLabel}"/>
+                        <!-- Thông số tính toán (tự động từ lớp tại độ sâu hm) -->
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="175"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="55"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="28"/>
+                                <RowDefinition Height="28"/>
+                                <RowDefinition Height="28"/>
+                                <RowDefinition Height="28"/>
+                            </Grid.RowDefinitions>
 
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="Dung trọng tb &#x3B3;tb :"   Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding GammaTb,  UpdateSourceTrigger=PropertyChanged}"/>
-                        <TextBlock Grid.Row="4" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
-                    </Grid>
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Dung trọng đất &#x3B3;II :"   Style="{StaticResource InputLabel}"/>
+                            <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding GammaDat, StringFormat=N2, Mode=OneWay}" Style="{StaticResource ReadOnlyBox}"/>
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Lực dính c :"                 Style="{StaticResource InputLabel}"/>
+                            <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding LinhDinh,  StringFormat=N2, Mode=OneWay}" Style="{StaticResource ReadOnlyBox}"/>
+                            <TextBlock Grid.Row="1" Grid.Column="2" Text="kPa"      Style="{StaticResource UnitLabel}"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Góc ma sát trong &#x3C6; :"   Style="{StaticResource InputLabel}"/>
+                            <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding GocMaSat,  StringFormat=N1, Mode=OneWay}" Style="{StaticResource ReadOnlyBox}"/>
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="&#xB0;"   Style="{StaticResource UnitLabel}"/>
+
+                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Dung trọng tb &#x3B3;tb :"    Style="{StaticResource InputLabel}"/>
+                            <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding GammaTb,   StringFormat=N2, Mode=OneWay}" Style="{StaticResource ReadOnlyBox}"/>
+                            <TextBlock Grid.Row="3" Grid.Column="2" Text="kN/m&#xB3;" Style="{StaticResource UnitLabel}"/>
+                        </Grid>
+
+                    </StackPanel>
                 </GroupBox>
 
                 <!-- GROUP 3: THONG TIN VAT LIEU -->
@@ -257,18 +320,31 @@
 
             </StackPanel>
         </ScrollViewer>
-        <Border Grid.Column="2"
-                VerticalAlignment="Top"
-                Background="White"
-                BorderBrush="#B0BEC5"
-                BorderThickness="1.5"
-                CornerRadius="6"
-                Padding="6">
-            <Image Source="/FoundationDesigner;component/Resources/image/foundation.png"
-                   Width="260"
-                   HorizontalAlignment="Center"
-                   Stretch="Uniform"/>
-        </Border>
+        <StackPanel Grid.Column="2" VerticalAlignment="Top">
+
+            <!-- Ảnh móng đơn -->
+            <Border Background="White"
+                    BorderBrush="#1565C0"
+                    BorderThickness="1.5"
+                    CornerRadius="6"
+                    Padding="6"
+                    Margin="0,0,0,6">
+                <Image Source="/FoundationDesigner;component/Resources/Icons/foundation.png"
+                       Width="260"
+                       HorizontalAlignment="Center"
+                       Stretch="Uniform"/>
+            </Border>
+
+            <!-- Canvas địa tầng -->
+            <Border Background="White"
+                    BorderBrush="#1565C0"
+                    BorderThickness="1.5"
+                    CornerRadius="6"
+                    Padding="6">
+                <Canvas x:Name="SoilCanvas" Width="278" Height="auto" Background="White"/>
+            </Border>
+
+        </StackPanel>
 
     </Grid>
 </Window>

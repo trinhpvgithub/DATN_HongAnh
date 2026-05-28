@@ -48,6 +48,10 @@ namespace FoundationDesigner.ViewModels
 		[ObservableProperty] private double _asxRequired;    // Asx yeu cau           (mm2/m)
 		[ObservableProperty] private double _asyRequired;    // Asy yeu cau           (mm2/m)
 
+		// ---- Cảnh báo kích thước ----
+		[ObservableProperty] private bool   _hasWarning;
+		[ObservableProperty] private string _warningText = "";
+
 		// Thong so hinh hoc (dung de ve thep va thong tin)
 		[ObservableProperty] private double _columnB;        // chieu rong cot        (m)
 		[ObservableProperty] private double _columnH;        // chieu cao cot         (m)

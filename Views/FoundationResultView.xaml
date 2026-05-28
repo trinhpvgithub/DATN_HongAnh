@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:viewModel="clr-namespace:FoundationDesigner.ViewModels"
+    xmlns:conv="clr-namespace:FoundationDesigner.Views.Converters"
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
@@ -64,6 +65,8 @@
             <Setter Property="BorderBrush" Value="#B0BEC5"/>
         </Style>
 
+        <conv:BooleanCollapsedVisibilityConverter x:Key="BoolToVis"/>
+
     </Window.Resources>
 
     <Grid Margin="12,10,12,10">
@@ -74,6 +77,27 @@
 
         <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
+
+                <!-- ================================================ -->
+                <!-- CANH BAO KICH THUOC REVIT KHONG DU              -->
+                <!-- ================================================ -->
+                <Border Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}"
+                        Background="#FFEBEE"
+                        BorderBrush="#C62828"
+                        BorderThickness="1.5"
+                        CornerRadius="5"
+                        Padding="10,8"
+                        Margin="0,0,0,6">
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Text="⚠ " FontSize="16" Foreground="#C62828" VerticalAlignment="Top"/>
+                        <TextBlock Text="{Binding WarningText}"
+                                   Foreground="#B71C1C"
+                                   FontWeight="SemiBold"
+                                   FontSize="12"
+                                   TextWrapping="Wrap"
+                                   VerticalAlignment="Center"/>
+                    </StackPanel>
+                </Border>
 
                 <!-- ================================================ -->
                 <!-- ROW 1: Sức chịu tải nền  |  Kích thước móng     -->
