@@ -46,7 +46,12 @@ namespace FoundationDesigner.Commands
             var designerView = new FoundationDesignerView(designerVm);
             designerView.ShowDialog();
 
-            // Bước 5: Kết quả được mở từ nút "Tính toán" bên trong designerView
+            // Bước 5: Nếu người dùng nhấn "Tính toán", mở kết quả sau khi designer view đã đóng
+            if (designerVm.PendingResult != null)
+            {
+                var resultView = new FoundationResultView(designerVm.PendingResult);
+                resultView.ShowDialog();
+            }
         }
     }
 }

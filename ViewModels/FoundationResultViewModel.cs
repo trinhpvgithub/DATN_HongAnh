@@ -36,6 +36,10 @@ namespace FoundationDesigner.ViewModels
 		[ObservableProperty] private double _asxRequired;    // Asx yeu cau           (mm2/m)
 		[ObservableProperty] private double _asyRequired;    // Asy yeu cau           (mm2/m)
 
+		// ---- Cảnh báo kích thước ----
+		[ObservableProperty] private bool   _hasWarning;
+		[ObservableProperty] private string _warningText = "";
+
 		// ---- Kiem tra dieu kien nen ----
 		public bool CheckQtb => QTb <= R;
 		public bool CheckQmax => QMax <= 1.2 * R;
