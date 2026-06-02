@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:viewModel="clr-namespace:FoundationDesigner.ViewModels"
+    xmlns:conv="clr-namespace:FoundationDesigner.Views.Converters"
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
@@ -66,6 +67,8 @@
             <Setter Property="BorderBrush" Value="#B0BEC5"/>
         </Style>
 
+        <conv:DoubleToStringConverter x:Key="DoubleConv"/>
+
     </Window.Resources>
 
     <Grid Margin="10,8,10,8">
@@ -99,23 +102,23 @@
                         </Grid.RowDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="Lực dọc N&#x2080;tc :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding No,  UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding No,  Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="0" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
 
                         <TextBlock Grid.Row="1" Grid.Column="0" Text="Mô men Mx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding Mxo, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding Mxo, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="1" Grid.Column="2" Text="kN.m" Style="{StaticResource UnitLabel}"/>
 
                         <TextBlock Grid.Row="2" Grid.Column="0" Text="Mô men My&#x2080;tc :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding Myo, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding Myo, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="2" Grid.Column="2" Text="kN.m" Style="{StaticResource UnitLabel}"/>
 
                         <TextBlock Grid.Row="3" Grid.Column="0" Text="Lực ngang Qx&#x2080;tc :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding Qxo, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding Qxo, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="3" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
 
                         <TextBlock Grid.Row="4" Grid.Column="0" Text="Lực ngang Qy&#x2080;tc :" Style="{StaticResource InputLabel}"/>
-                        <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding Qyo, UpdateSourceTrigger=PropertyChanged}"/>
+                        <TextBox   Grid.Row="4" Grid.Column="1" Text="{Binding Qyo, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                         <TextBlock Grid.Row="4" Grid.Column="2" Text="kN"   Style="{StaticResource UnitLabel}"/>
                     </Grid>
                 </GroupBox>
@@ -171,11 +174,11 @@
                                   BorderThickness="1"
                                   Margin="0,0,0,6">
                             <DataGrid.Columns>
-                                <DataGridTextColumn Header="Lớp"      Binding="{Binding SoThuTu}"                                         IsReadOnly="True" Width="36"/>
-                                <DataGridTextColumn Header="Dày (m)"  Binding="{Binding ChieuDay, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
-                                <DataGridTextColumn Header="γ (kN/m³)" Binding="{Binding Gamma,   UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
-                                <DataGridTextColumn Header="c (kPa)"  Binding="{Binding LinhDinh, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
-                                <DataGridTextColumn Header="φ (°)"    Binding="{Binding GocMaSat, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="Lớp"      Binding="{Binding SoThuTu}"                                                                                   IsReadOnly="True" Width="36"/>
+                                <DataGridTextColumn Header="Dày (m)"  Binding="{Binding ChieuDay,  Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="γ (kN/m³)" Binding="{Binding Gamma,    Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="c (kPa)"  Binding="{Binding LucDinh,  Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
+                                <DataGridTextColumn Header="φ (°)"    Binding="{Binding GocMaSat,  Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"   Width="*"/>
                             </DataGrid.Columns>
                         </DataGrid>
 
@@ -187,7 +190,7 @@
                                 <ColumnDefinition Width="55"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
-                            <TextBox   Grid.Column="1" Text="{Binding Hm, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox   Grid.Column="1" Text="{Binding Hm, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
                         </Grid>
 
@@ -341,7 +344,7 @@
                     BorderThickness="1.5"
                     CornerRadius="6"
                     Padding="6">
-                <Canvas x:Name="SoilCanvas" Width="278" Height="auto" Background="White"/>
+                <Canvas x:Name="SoilCanvas" Width="278" Height="300" Background="White"/>
             </Border>
 
         </StackPanel>

@@ -132,7 +132,7 @@ namespace FoundationDesigner.Views
 
 				// Thông số địa chất
 				if (lh >= 34)
-					PutText($"γ = {layer.Gamma:N1}   c = {layer.LinhDinh:N0}   φ = {layer.GocMaSat:N0}°",
+					PutText($"γ = {layer.Gamma:N1}   c = {layer.LucDinh:N0}   φ = {layer.GocMaSat:N0}°",
 							leftAxis + 5, yT + 18, 9, FontWeights.Normal,
 							Color.FromRgb(75, 45, 15));
 
@@ -183,7 +183,7 @@ namespace FoundationDesigner.Views
 				double colW  = drawW * 0.16;
 				double fndX  = leftAxis + (drawW - fndW) / 2.0;
 				double colX  = leftAxis + (drawW - colW) / 2.0;
-				double colH  = Math.Min(yHm - fndH - topOff - 2, 32);
+				double colH  = Math.Max(yHm - fndH - topOff, 0);
 
 				// Cột bê tông (trên móng)
 				if (colH > 1)

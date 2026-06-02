@@ -11,30 +11,29 @@ namespace FoundationDesigner.ViewModels
 {
 	public sealed partial class FoundationDesignerViewModel : ObservableObject
 	{
-		private readonly FoundationPickInfo _pickInfo;
-		private readonly Document?          _revitDoc;
-		private readonly ElementId?         _foundationId;
+		private readonly FoundationPickInfo    _pickInfo;
+		private readonly Document?             _revitDoc;
+		private readonly IList<ElementId>?     _foundationIds;
 
 		public FoundationDesignerViewModel(FoundationPickInfo pickInfo,
-		                                   Document?          revitDoc     = null,
-		                                   ElementId?         foundationId = null)
+		                                   Document?          revitDoc      = null,
+		                                   IList<ElementId>?  foundationIds = null)
 		{
-			_pickInfo = pickInfo;
+			_pickInfo      = pickInfo;
 			InitDefaultSoilLayers();
 			SoilLayers.CollectionChanged += (_, __) => NotifyGeoProperties();
-			_pickInfo     = pickInfo;
-			_revitDoc     = revitDoc;
-			_foundationId = foundationId;
+			_revitDoc      = revitDoc;
+			_foundationIds = foundationIds;
 		}
 
 		private void InitDefaultSoilLayers()
 		{
 			var defaults = new[]
 			{
-				new SoilLayerViewModel { SoThuTu = 1, ChieuDay = 1.5, Gamma = 17.0, LinhDinh =  5.0, GocMaSat =  8.0 },
-				new SoilLayerViewModel { SoThuTu = 2, ChieuDay = 2.5, Gamma = 18.0, LinhDinh = 12.0, GocMaSat = 16.0 },
-				new SoilLayerViewModel { SoThuTu = 3, ChieuDay = 3.0, Gamma = 19.0, LinhDinh = 22.0, GocMaSat = 20.0 },
-				new SoilLayerViewModel { SoThuTu = 4, ChieuDay = 4.0, Gamma = 20.0, LinhDinh =  3.0, GocMaSat = 28.0 },
+				new SoilLayerViewModel { SoThuTu = 1, ChieuDay = 1.5, Gamma = 17.0, LucDinh =  5.0, GocMaSat =  8.0 },
+				new SoilLayerViewModel { SoThuTu = 2, ChieuDay = 2.5, Gamma = 18.0, LucDinh = 12.0, GocMaSat = 16.0 },
+				new SoilLayerViewModel { SoThuTu = 3, ChieuDay = 3.0, Gamma = 19.0, LucDinh = 22.0, GocMaSat = 20.0 },
+				new SoilLayerViewModel { SoThuTu = 4, ChieuDay = 4.0, Gamma = 20.0, LucDinh =  3.0, GocMaSat = 28.0 },
 			};
 			foreach (var layer in defaults)
 			{
@@ -73,7 +72,7 @@ namespace FoundationDesigner.ViewModels
 		public double GammaDat => GetLayerAtDepth()?.Gamma ?? 18.0;
 
 		/// <summary>Lực dính lớp đất tại độ sâu đặt móng (kPa).</summary>
-		public double LinhDinh => GetLayerAtDepth()?.LinhDinh ?? 10.0;
+		public double LinhDinh => GetLayerAtDepth()?.LucDinh ?? 10.0;
 
 		/// <summary>Góc ma sát trong lớp đất tại độ sâu đặt móng (°).</summary>
 		public double GocMaSat => GetLayerAtDepth()?.GocMaSat ?? 20.0;
@@ -116,7 +115,7 @@ namespace FoundationDesigner.ViewModels
 				SoThuTu  = SoilLayers.Count + 1,
 				ChieuDay = 2.0,
 				Gamma    = 18.0,
-				LinhDinh = 10.0,
+				LucDinh = 10.0,
 				GocMaSat = 20.0
 			};
 			newLayer.PropertyChanged += (_, __) => NotifyGeoProperties();
@@ -163,7 +162,7 @@ namespace FoundationDesigner.ViewModels
 		[RelayCommand]
 		private void Calculate()
 		{
-			PendingResult = new FoundationResultViewModel(_pickInfo, this);
+			PendingResult = new FoundationResultViewModel(_pickInfo, this, _revitDoc, _foundationIds);
 			RequestClose?.Invoke(true);
 		}
 

@@ -1,4 +1,7 @@
-﻿using Autodesk.Revit.Attributes;
+﻿using System.Collections.Generic;
+using System.Linq;
+using Autodesk.Revit.Attributes;
+using Autodesk.Revit.DB;
 using Autodesk.Revit.UI.Selection;
 using FoundationDesigner.ViewModels;
 using FoundationDesigner.Views;
@@ -15,23 +18,25 @@ namespace FoundationDesigner.Commands
     {
         public override void Execute()
         {
-            // Bước 1: Pick móng trong Revit
-            Reference pickedRef;
+            // Bước 1: Pick nhiều móng trong Revit
+            IList<Reference> pickedRefs;
             try
             {
-                pickedRef = UiDocument.Selection.PickObject(
+                pickedRefs = UiDocument.Selection.PickObjects(
                     ObjectType.Element,
                     new FoundationSelectionFilter(),
-                    "Chọn móng đơn cần tính toán");
+                    "Chọn các móng đơn cần tính toán (nhấn Finish khi xong)");
             }
             catch (Autodesk.Revit.Exceptions.OperationCanceledException)
             {
                 return;
             }
 
-            // Bước 2: Trích xuất kích thước từ element được chọn
-            var element = Document.GetElement(pickedRef);
-            var pickInfo = FoundationExtractor.Extract(Document, element);
+            if (pickedRefs.Count == 0) return;
+
+            // Bước 2: Trích xuất kích thước từ móng đầu tiên để làm đại diện
+            var firstElement = Document.GetElement(pickedRefs[0]);
+            var pickInfo = FoundationExtractor.Extract(Document, firstElement);
 
             // Bước 3: Hiển thị dialog thông tin móng và cột
             var infoVm = new FoundationInfoViewModel(pickInfo);
@@ -42,9 +47,9 @@ namespace FoundationDesigner.Commands
             var confirmedInfo = infoVm.ToPickInfo();
 
             // Bước 4: Hiển thị dialog nhập tải trọng
-            // Truyền Document và ElementId để sau này dùng đặt thép vào Revit
-            var foundationId = element.Id;
-            var designerVm = new FoundationDesignerViewModel(confirmedInfo, Document, foundationId);
+            // Truyền Document và danh sách ElementId để đặt thép vào tất cả móng được chọn
+            var foundationIds = pickedRefs.Select(r => r.ElementId).ToList();
+            var designerVm = new FoundationDesignerViewModel(confirmedInfo, Document, foundationIds);
             var designerView = new FoundationDesignerView(designerVm);
             designerView.ShowDialog();
 

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Windows;
 using System.Windows.Media;
 using Autodesk.Revit.DB;
@@ -13,16 +14,16 @@ namespace FoundationDesigner.ViewModels
 {
 	public sealed partial class FoundationResultViewModel : ObservableObject
 	{
-		private readonly Document?  _revitDoc;
-		private readonly ElementId? _foundationId;
+		private readonly Document?          _revitDoc;
+		private readonly IList<ElementId>?  _foundationIds;
 
 		public FoundationResultViewModel(FoundationPickInfo          pickInfo,
 		                                 FoundationDesignerViewModel inputs,
-		                                 Document?                   revitDoc     = null,
-		                                 ElementId?                  foundationId = null)
+		                                 Document?                   revitDoc      = null,
+		                                 IList<ElementId>?           foundationIds = null)
 		{
-			_revitDoc     = revitDoc;
-			_foundationId = foundationId;
+			_revitDoc      = revitDoc;
+			_foundationIds = foundationIds;
 
 			// Thực hiện tính toán, kết quả ghi vào các property của class này
 			FoundationCalculator.Calculate(pickInfo, inputs, this);
@@ -31,6 +32,10 @@ namespace FoundationDesigner.ViewModels
 			UpdateAsxActual();
 			UpdateAsyActual();
 		}
+
+		public string WindowTitle => (_foundationIds?.Count ?? 0) > 1
+			? $"Kết quả tính toán - {_foundationIds!.Count} móng đơn"
+			: "Kết quả tính toán - Chọn thép móng đơn";
 
 		private static readonly SolidColorBrush GreenBrush = new(Color.FromRgb(46, 125, 50));
 		private static readonly SolidColorBrush RedBrush   = new(Color.FromRgb(198, 40, 40));
@@ -156,12 +161,12 @@ namespace FoundationDesigner.ViewModels
 		}
 
 		// ============================================================
-		// Ve thep – dat Rebar vao element mong trong Revit
+		// Ve thep – dat Rebar vao tat ca element mong trong Revit
 		// ============================================================
 		[RelayCommand]
 		private void Draw()
 		{
-			if (_revitDoc == null || _foundationId == null)
+			if (_revitDoc == null || _foundationIds == null || _foundationIds.Count == 0)
 			{
 				MessageBox.Show(
 					"Không có thông tin Revit để đặt thép.\nVui lòng chạy lại lệnh từ Revit.",
@@ -169,17 +174,25 @@ namespace FoundationDesigner.ViewModels
 				return;
 			}
 
-			using var tx = new Transaction(_revitDoc, "Đặt thép móng đơn");
+			int count = _foundationIds.Count;
+			using var tx = new Transaction(_revitDoc, $"Cập nhật vị trí và đặt thép {count} móng đơn");
 			try
 			{
 				tx.Start();
-				RebarPlacer.Place(_revitDoc, _foundationId, this);
+				foreach (var id in _foundationIds)
+				{
+					// 1. Di chuyển móng đến đúng độ sâu Hm và kéo dài cột
+					RebarPlacer.AdjustFoundationDepth(_revitDoc, id, Hm, FoundationH);
+					// 2. Đặt thép vào móng (dùng BoundingBox sau khi đã di chuyển)
+					RebarPlacer.Place(_revitDoc, id, this);
+				}
 				tx.Commit();
 
 				MessageBox.Show(
-					$"Đặt thép thành công!\n\n" +
-					$"Thép X: {DiaX} @ {SpacingX:F0} mm  (Asx = {AsxActual:F0} mm²/m)\n" +
-					$"Thép Y: {DiaY} @ {SpacingY:F0} mm  (Asy = {AsyActual:F0} mm²/m)",
+					$"Hoàn thành cho {count} móng!\n\n" +
+					$"• Đã điều chỉnh vị trí móng và cột (hm = {Hm:N2} m)\n" +
+					$"• Thép X: {DiaX} @ {SpacingX:F0} mm  (Asx = {AsxActual:F0} mm²/m)\n" +
+					$"• Thép Y: {DiaY} @ {SpacingY:F0} mm  (Asy = {AsyActual:F0} mm²/m)",
 					"Vẽ thép", MessageBoxButton.OK, MessageBoxImage.Information);
 
 				RequestClose?.Invoke(true);

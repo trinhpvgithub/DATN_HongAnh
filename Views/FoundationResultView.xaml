@@ -9,7 +9,7 @@
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
-    Title="Kết quả tính toán - Chọn thép móng đơn"
+    Title="{Binding WindowTitle}"
     Width="620"
     SizeToContent="Height"
     Background="#F0F2F5">
@@ -66,6 +66,7 @@
         </Style>
 
         <conv:BooleanCollapsedVisibilityConverter x:Key="BoolToVis"/>
+        <conv:DoubleToStringConverter x:Key="DoubleConv"/>
 
     </Window.Resources>
 
@@ -286,7 +287,7 @@
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="2" Grid.Column="1"
-                                       Text="{Binding SpacingX, UpdateSourceTrigger=PropertyChanged}"
+                                       Text="{Binding SpacingX, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 
@@ -334,7 +335,7 @@
 
                             <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
                             <TextBox   Grid.Row="2" Grid.Column="1"
-                                       Text="{Binding SpacingY, UpdateSourceTrigger=PropertyChanged}"
+                                       Text="{Binding SpacingY, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
                             <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 

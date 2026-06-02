@@ -5,6 +5,7 @@
     xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
     xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
     xmlns:vm="clr-namespace:FoundationDesigner.ViewModels"
+    xmlns:conv="clr-namespace:FoundationDesigner.Views.Converters"
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
@@ -53,6 +54,8 @@
             <Setter Property="FontStyle" Value="Italic"/>
         </Style>
 
+        <conv:DoubleToStringConverter x:Key="DoubleConv"/>
+
     </Window.Resources>
 
     <StackPanel Margin="12,10,12,10">
@@ -97,15 +100,15 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều rộng móng B :" Style="{StaticResource FieldLabel}"/>
-                <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FoundationB, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FoundationB, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều dài móng L :"  Style="{StaticResource FieldLabel}"/>
-                <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FoundationL, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FoundationL, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
                 <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều cao móng H :"  Style="{StaticResource FieldLabel}"/>
-                <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding FoundationH, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding FoundationH, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="2" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
             </Grid>
         </GroupBox>
@@ -128,11 +131,11 @@
                 </Grid.RowDefinitions>
 
                 <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều rộng cột bc :" Style="{StaticResource FieldLabel}"/>
-                <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding ColumnB, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding ColumnB, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="0" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
                 <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều cao cột hc :"  Style="{StaticResource FieldLabel}"/>
-                <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding ColumnH, StringFormat=N3, UpdateSourceTrigger=PropertyChanged}"/>
+                <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding ColumnH, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                 <TextBlock Grid.Row="1" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
             </Grid>
         </GroupBox>

@@ -1,3 +1,4 @@
+using System.Linq;
 using Autodesk.Revit.DB;
 using Autodesk.Revit.DB.Structure;
 using FoundationDesigner.ViewModels;
@@ -39,20 +40,22 @@ namespace FoundationDesigner.Commands
 					   ?? throw new InvalidOperationException(
 							  "Không tìm thấy element móng trong Document.");
 
-			// Lấy bounding box của móng (tọa độ thế giới, đơn vị feet)
 			var bb = host.get_BoundingBox(null)
 					 ?? throw new InvalidOperationException(
 							"Element móng không có BoundingBox.");
 
-			double minX = bb.Min.X, maxX = bb.Max.X;
-			double minY = bb.Min.Y, maxY = bb.Max.Y;
+			// Lấy hệ trục cục bộ của móng để đặt thép đúng khi móng xoay
+			var tf  = (host is FamilyInstance fi) ? fi.GetTransform() : Transform.Identity;
+			XYZ lX  = tf.BasisX;   // phương cục bộ X (dọc theo chiều B)
+			XYZ lY  = tf.BasisY;   // phương cục bộ Y (dọc theo chiều L)
+			// lZ = tf.BasisZ ≈ (0,0,1) với móng nằm ngang
+
+			// Tâm móng (XY từ bounding box, Z = đáy móng)
+			double cx   = (bb.Min.X + bb.Max.X) / 2.0;
+			double cy   = (bb.Min.Y + bb.Max.Y) / 2.0;
 			double minZ = bb.Min.Z;
 
 			double coverFt = CoverM * MToFt;
-
-			// Tọa độ thanh thép (trừ lớp bảo vệ hai đầu)
-			double barX0 = minX + coverFt, barX1 = maxX - coverFt;
-			double barY0 = minY + coverFt, barY1 = maxY - coverFt;
 
 			// Tìm RebarBarType phù hợp đường kính
 			var barTypeX = FindBarType(doc, vm.DiaX ?? "φ12")
@@ -72,37 +75,139 @@ namespace FoundationDesigner.Commands
 			double zY = minZ + coverFt + diaYFt / 2.0;           // tâm thanh thép Y
 			double zX = minZ + coverFt + diaYFt + diaXFt / 2.0;  // tâm thanh thép X
 
-			double spacingXFt = vm.SpacingX / 1000.0 * MToFt;  // bước thép X (feet)
-			double spacingYFt = vm.SpacingY / 1000.0 * MToFt;  // bước thép Y (feet)
+			// Nửa kích thước móng trừ lớp bảo vệ (theo trục cục bộ)
+			// lX → chiều B (rộng), lY → chiều L (dài)
+			double halfB = vm.FoundationB / 2.0 * MToFt - coverFt;
+			double halfL = vm.FoundationL / 2.0 * MToFt - coverFt;
 
-			// ── Đặt thép phương Y (chạy dọc theo Y, bước theo X) ─────────
-			// Số thanh = ceil(khoảng cách/bước) + 1, tối thiểu 2
-			int nY = Math.Max(2, (int)Math.Round((barX1 - barX0) / spacingYFt) + 1);
-			for (int i = 0; i < nY; i++)
-			{
-				double x = barX0 + i * (barX1 - barX0) / (nY - 1);
-				PlaceStraightBar(doc, host, barTypeY,
-					new XYZ(x, barY0, zY),
-					new XYZ(x, barY1, zY));
-			}
+			double spacingXFt = vm.SpacingX / 1000.0 * MToFt;
+			double spacingYFt = vm.SpacingY / 1000.0 * MToFt;
 
-			// ── Đặt thép phương X (chạy dọc theo X, bước theo Y) ─────────
-			int nX = Math.Max(2, (int)Math.Round((barY1 - barY0) / spacingXFt) + 1);
+			// ── Thép phương lX (chạy dọc lX, bước theo lY) ──────────────
+			int nX = Math.Max(2, (int)Math.Round(2.0 * halfL / spacingXFt) + 1);
 			for (int i = 0; i < nX; i++)
 			{
-				double y = barY0 + i * (barY1 - barY0) / (nX - 1);
-				PlaceStraightBar(doc, host, barTypeX,
-					new XYZ(barX0, y, zX),
-					new XYZ(barX1, y, zX));
+				double offL = nX > 1 ? -halfL + i * 2.0 * halfL / (nX - 1) : 0.0;
+				var start = new XYZ(cx + offL * lY.X - halfB * lX.X,
+				                    cy + offL * lY.Y - halfB * lX.Y, zX);
+				var end   = new XYZ(cx + offL * lY.X + halfB * lX.X,
+				                    cy + offL * lY.Y + halfB * lX.Y, zX);
+				PlaceBar(doc, host, barTypeX, start, end);
+			}
+
+			// ── Thép phương lY (chạy dọc lY, bước theo lX) ──────────────
+			int nY = Math.Max(2, (int)Math.Round(2.0 * halfB / spacingYFt) + 1);
+			for (int i = 0; i < nY; i++)
+			{
+				double offB = nY > 1 ? -halfB + i * 2.0 * halfB / (nY - 1) : 0.0;
+				var start = new XYZ(cx + offB * lX.X - halfL * lY.X,
+				                    cy + offB * lX.Y - halfL * lY.Y, zY);
+				var end   = new XYZ(cx + offB * lX.X + halfL * lY.X,
+				                    cy + offB * lX.Y + halfL * lY.Y, zY);
+				PlaceBar(doc, host, barTypeY, start, end);
+			}
+		}
+
+		// ── Điều chỉnh vị trí móng và cột trong Revit ────────────────────
+
+		/// <summary>
+		/// Di chuyển móng đến độ sâu <paramref name="hmMeters"/> (tính từ cao độ level)
+		/// và kéo dài cột kết cấu gần nhất để chạm vào đỉnh móng.
+		/// Gọi bên trong Transaction đang mở.
+		/// </summary>
+		public static void AdjustFoundationDepth(Document doc, ElementId foundationId,
+		                                          double hmMeters, double foundationHMeters)
+		{
+			var host = doc.GetElement(foundationId)
+					   ?? throw new InvalidOperationException("Không tìm thấy element móng.");
+
+			var bb = host.get_BoundingBox(null)
+					 ?? throw new InvalidOperationException("Element móng không có BoundingBox.");
+
+			// Cao độ của level gắn với móng (feet)
+			double levelElevFt = GetLevelElevation(doc, host);
+
+			// Đáy móng cần nằm ở: level_elevation - hm (chuyển sang feet)
+			double targetBottomFt = levelElevFt - hmMeters * MToFt;
+			double deltaZ          = targetBottomFt - bb.Min.Z;
+
+			if (Math.Abs(deltaZ) > 1e-6)
+			{
+				// Ưu tiên đặt trực tiếp qua parameter Base Offset
+				var offsetParam = host.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM);
+				if (offsetParam != null && !offsetParam.IsReadOnly)
+					offsetParam.Set(offsetParam.AsDouble() + deltaZ);
+				else
+					ElementTransformUtils.MoveElement(doc, foundationId, new XYZ(0, 0, deltaZ));
+			}
+
+			// Đỉnh móng sau khi di chuyển (tọa độ tuyệt đối, feet)
+			double newTopFt = targetBottomFt + foundationHMeters * MToFt;
+			AdjustNearestColumn(doc, host, newTopFt);
+		}
+
+		private static double GetLevelElevation(Document doc, Element elem)
+		{
+			var levelId = elem.LevelId;
+			if (levelId != null && levelId != ElementId.InvalidElementId &&
+			    doc.GetElement(levelId) is Level level)
+				return level.ProjectElevation;
+			return 0.0;
+		}
+
+		/// <summary>
+		/// Tìm cột kết cấu gần móng nhất (theo XY) và đặt đáy cột chạm đúng đỉnh móng.
+		/// </summary>
+		private static void AdjustNearestColumn(Document doc, Element foundation,
+		                                         double foundationTopFt)
+		{
+			var locationPoint = (foundation.Location as LocationPoint)?.Point;
+			if (locationPoint == null) return;
+
+			FamilyInstance? nearest = null;
+			double minDist = double.MaxValue;
+
+			foreach (FamilyInstance col in new FilteredElementCollector(doc)
+			             .OfCategory(BuiltInCategory.OST_StructuralColumns)
+			             .OfClass(typeof(FamilyInstance))
+			             .Cast<FamilyInstance>())
+			{
+				if (col.Location is not LocationPoint lp) continue;
+				// Chỉ so sánh khoảng cách XY — cột và móng ở cao độ khác nhau
+				double dx = lp.Point.X - locationPoint.X;
+				double dy = lp.Point.Y - locationPoint.Y;
+				double dist = Math.Sqrt(dx * dx + dy * dy);
+				if (dist < minDist) { minDist = dist; nearest = col; }
+			}
+
+			// Ngưỡng 3 feet (~0.9 m)
+			if (nearest == null || minDist > 3.0) return;
+
+			// Lấy level của CHÍNH CỘT (không phải của móng) để tính offset đúng
+			double colLevelElevFt = GetLevelElevation(doc, nearest);
+			double targetOffset   = foundationTopFt - colLevelElevFt;
+
+			var baseOffsetParam = nearest.get_Parameter(BuiltInParameter.FAMILY_BASE_LEVEL_OFFSET_PARAM);
+			if (baseOffsetParam != null && !baseOffsetParam.IsReadOnly)
+			{
+				baseOffsetParam.Set(targetOffset);
+			}
+			else
+			{
+				// Fallback: dịch chuyển cột nếu parameter read-only
+				var colBb = nearest.get_BoundingBox(null);
+				if (colBb == null) return;
+				double deltaZ = foundationTopFt - colBb.Min.Z;
+				if (Math.Abs(deltaZ) > 1e-6)
+					ElementTransformUtils.MoveElement(doc, nearest.Id, new XYZ(0, 0, deltaZ));
 			}
 		}
 
 		// ── Helpers ──────────────────────────────────────────────────────
 
 		/// <summary>Tạo một thanh thép thẳng không uốn móc.</summary>
-		private static void PlaceStraightBar(Document doc, Element host,
-											  RebarBarType barType,
-											  XYZ start, XYZ end)
+		private static void PlaceBar(Document doc, Element host,
+		                             RebarBarType barType, XYZ start, XYZ end)
 		{
 			var curve = Line.CreateBound(start, end);
 
