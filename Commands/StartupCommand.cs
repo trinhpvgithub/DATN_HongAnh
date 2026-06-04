@@ -46,18 +46,25 @@ namespace FoundationDesigner.Commands
             // Lấy lại info (user có thể đã chỉnh sửa)
             var confirmedInfo = infoVm.ToPickInfo();
 
-            // Bước 4: Hiển thị dialog nhập tải trọng
-            // Truyền Document và danh sách ElementId để đặt thép vào tất cả móng được chọn
+            // Bước 4 & 5: Vòng lặp designer → kết quả.
+            // Nếu kết quả không đạt và người dùng nhấn Hủy → mở lại form thiết kế để sửa.
             var foundationIds = pickedRefs.Select(r => r.ElementId).ToList();
             var designerVm = new FoundationDesignerViewModel(confirmedInfo, Document, foundationIds);
-            var designerView = new FoundationDesignerView(designerVm);
-            designerView.ShowDialog();
 
-            // Bước 5: Nếu người dùng nhấn "Tính toán", mở kết quả sau khi designer view đã đóng
-            if (designerVm.PendingResult != null)
+            while (true)
             {
+                designerVm.ResetPendingResult();
+
+                var designerView = new FoundationDesignerView(designerVm);
+                designerView.ShowDialog();
+
+                if (designerVm.PendingResult == null) break;   // người dùng đóng/hủy designer
+
                 var resultView = new FoundationResultView(designerVm.PendingResult);
                 resultView.ShowDialog();
+
+                if (!designerVm.PendingResult.ReturnToDesigner) break;  // kết quả đạt hoặc người dùng OK
+                // Ngược lại: kết quả không đạt + nhấn Hủy → lặp lại, mở lại form thiết kế
             }
         }
     }

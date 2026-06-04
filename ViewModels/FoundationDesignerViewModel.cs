@@ -159,6 +159,8 @@ namespace FoundationDesigner.ViewModels
 
 		public FoundationResultViewModel? PendingResult { get; private set; }
 
+		internal void ResetPendingResult() => PendingResult = null;
+
 		[RelayCommand]
 		private void Calculate()
 		{

@@ -211,10 +211,24 @@ namespace FoundationDesigner.ViewModels
 		// ============================================================
 		public Action<bool?>? RequestClose { get; set; }
 
+		/// <summary>
+		/// Được set = true khi người dùng nhấn Hủy trong khi kết quả chưa đạt,
+		/// báo cho StartupCommand biết cần mở lại form thiết kế.
+		/// </summary>
+		public bool ReturnToDesigner { get; private set; }
+
+		private bool HasAnyFailure =>
+			!CheckQtb || !CheckQmax || !CheckQmin || !CheckAsx || !CheckAsy || HasWarning;
+
 		[RelayCommand]
 		private void Ok() => RequestClose?.Invoke(true);
 
 		[RelayCommand]
-		private void Cancel() => RequestClose?.Invoke(false);
+		private void Cancel()
+		{
+			if (HasAnyFailure)
+				ReturnToDesigner = true;
+			RequestClose?.Invoke(false);
+		}
 	}
 }

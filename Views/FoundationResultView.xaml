@@ -10,7 +10,7 @@
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
     Title="{Binding WindowTitle}"
-    Width="620"
+    Width="900"
     SizeToContent="Height"
     Background="#F0F2F5">
 
@@ -71,12 +71,17 @@
     </Window.Resources>
 
     <Grid Margin="12,10,12,10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="10"/>
+            <ColumnDefinition Width="260"/>
+        </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto"/>
             <RowDefinition Height="Auto"/>
         </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+        <ScrollViewer Grid.Column="0" Grid.Row="0" VerticalScrollBarVisibility="Auto">
             <StackPanel>
 
                 <!-- ================================================ -->
@@ -360,7 +365,7 @@
         <!-- ================================================ -->
         <!-- BUTTONS                                           -->
         <!-- ================================================ -->
-        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+        <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
             <Button Width="90" Height="30" Margin="0,0,8,0" Cursor="Hand"
                     Command="{Binding DrawCommand}">
                 <Button.Template>
@@ -398,6 +403,91 @@
                 </Button.Template>
             </Button>
         </StackPanel>
+
+        <!-- ================================================ -->
+        <!-- PREVIEW ẢNH MÓNG ĐƠN (cột phải)                -->
+        <!-- ================================================ -->
+        <Border Grid.Column="2" Grid.RowSpan="2"
+                Background="White"
+                BorderBrush="#1565C0"
+                BorderThickness="1.5"
+                CornerRadius="6"
+                Padding="8"
+                VerticalAlignment="Top">
+            <StackPanel>
+                <TextBlock Text="Sơ đồ móng đơn"
+                           FontSize="12" FontWeight="SemiBold"
+                           Foreground="#1565C0"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,6"/>
+                <Image Source="/FoundationDesigner;component/Resources/Icons/foundation.png"
+                       Width="230"
+                       HorizontalAlignment="Center"
+                       Stretch="Uniform"/>
+                <!-- Kích thước hiển thị bên dưới ảnh -->
+                <Border Background="#E3F2FD" CornerRadius="4" Padding="8,6" Margin="0,8,0,0">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="22"/>
+                            <RowDefinition Height="22"/>
+                            <RowDefinition Height="22"/>
+                            <RowDefinition Height="22"/>
+                            <RowDefinition Height="22"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="B =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:N2} m">
+                                    <Binding Path="FoundationB"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="L =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:N2} m">
+                                    <Binding Path="FoundationL"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="h =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:N2} m">
+                                    <Binding Path="FoundationH"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <TextBlock Grid.Row="3" Grid.Column="0" Text="hm =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
+                        <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:N2} m">
+                                    <Binding Path="Hm"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+
+                        <TextBlock Grid.Row="4" Grid.Column="0" Text="bc × hc =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
+                        <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#1565C0">
+                            <TextBlock.Text>
+                                <MultiBinding StringFormat="{}{0:N2}×{1:N2} m">
+                                    <Binding Path="ColumnB"/>
+                                    <Binding Path="ColumnH"/>
+                                </MultiBinding>
+                            </TextBlock.Text>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Border>
 
     </Grid>
 </Window>

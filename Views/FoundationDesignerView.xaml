@@ -323,31 +323,16 @@
 
             </StackPanel>
         </ScrollViewer>
-        <StackPanel Grid.Column="2" VerticalAlignment="Top">
-
-            <!-- Ảnh móng đơn -->
-            <Border Background="White"
-                    BorderBrush="#1565C0"
-                    BorderThickness="1.5"
-                    CornerRadius="6"
-                    Padding="6"
-                    Margin="0,0,0,6">
-                <Image Source="/FoundationDesigner;component/Resources/Icons/foundation.png"
-                       Width="260"
-                       HorizontalAlignment="Center"
-                       Stretch="Uniform"/>
-            </Border>
-
-            <!-- Canvas địa tầng -->
-            <Border Background="White"
-                    BorderBrush="#1565C0"
-                    BorderThickness="1.5"
-                    CornerRadius="6"
-                    Padding="6">
-                <Canvas x:Name="SoilCanvas" Width="278" Height="300" Background="White"/>
-            </Border>
-
-        </StackPanel>
+        <!-- Canvas địa tầng -->
+        <Border Grid.Column="2"
+                Background="White"
+                BorderBrush="#1565C0"
+                BorderThickness="1.5"
+                CornerRadius="6"
+                Padding="6"
+                VerticalAlignment="Top">
+            <Canvas x:Name="SoilCanvas" Width="278" Height="300" Background="White"/>
+        </Border>
 
     </Grid>
 </Window>
