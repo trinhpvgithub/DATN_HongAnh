@@ -226,8 +226,7 @@ namespace FoundationDesigner.ViewModels
 		[RelayCommand]
 		private void Cancel()
 		{
-			if (HasAnyFailure)
-				ReturnToDesigner = true;
+			ReturnToDesigner = true;
 			RequestClose?.Invoke(false);
 		}
 	}
