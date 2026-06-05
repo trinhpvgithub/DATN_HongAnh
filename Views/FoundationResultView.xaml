@@ -9,485 +9,394 @@
     mc:Ignorable="d"
     ResizeMode="NoResize"
     WindowStartupLocation="CenterScreen"
-    Title="{Binding WindowTitle}"
-    Width="900"
+    Title="Kết quả tính toán - Chọn thép móng đơn"
+    Width="620"
     SizeToContent="Height"
     Background="#F0F2F5">
 
-    <Window.Resources>
+   <Window.Resources>
 
-        <Style TargetType="GroupBox">
-            <Setter Property="Margin" Value="0,0,0,5"/>
-            <Setter Property="Padding" Value="8,4,8,8"/>
-            <Setter Property="BorderBrush" Value="#1565C0"/>
-            <Setter Property="BorderThickness" Value="1.5"/>
-            <Setter Property="Background" Value="White"/>
-        </Style>
+      <Style TargetType="GroupBox">
+         <Setter Property="Margin" Value="0,0,0,5"/>
+         <Setter Property="Padding" Value="8,4,8,8"/>
+         <Setter Property="BorderBrush" Value="#1565C0"/>
+         <Setter Property="BorderThickness" Value="1.5"/>
+         <Setter Property="Background" Value="White"/>
+      </Style>
 
-        <Style x:Key="FieldLabel" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Foreground" Value="#37474F"/>
-        </Style>
+      <Style x:Key="FieldLabel" TargetType="TextBlock">
+         <Setter Property="VerticalAlignment" Value="Center"/>
+         <Setter Property="FontSize" Value="12"/>
+         <Setter Property="Foreground" Value="#37474F"/>
+      </Style>
 
-        <Style x:Key="ResultBox" TargetType="TextBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="IsReadOnly" Value="True"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="6,0"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="FontWeight" Value="SemiBold"/>
-            <Setter Property="Background" Value="#ECEFF1"/>
-            <Setter Property="Foreground" Value="#1565C0"/>
-            <Setter Property="BorderBrush" Value="#B0BEC5"/>
-        </Style>
+      <Style x:Key="ResultBox" TargetType="TextBox">
+         <Setter Property="Height" Value="26"/>
+         <Setter Property="IsReadOnly" Value="True"/>
+         <Setter Property="VerticalContentAlignment" Value="Center"/>
+         <Setter Property="Padding" Value="6,0"/>
+         <Setter Property="FontSize" Value="12"/>
+         <Setter Property="FontWeight" Value="SemiBold"/>
+         <Setter Property="Background" Value="#ECEFF1"/>
+         <Setter Property="Foreground" Value="#1565C0"/>
+         <Setter Property="BorderBrush" Value="#B0BEC5"/>
+      </Style>
 
-        <Style x:Key="InputBox" TargetType="TextBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="6,0"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#B0BEC5"/>
-        </Style>
+      <Style x:Key="InputBox" TargetType="TextBox">
+         <Setter Property="Height" Value="26"/>
+         <Setter Property="VerticalContentAlignment" Value="Center"/>
+         <Setter Property="Padding" Value="6,0"/>
+         <Setter Property="FontSize" Value="12"/>
+         <Setter Property="Background" Value="White"/>
+         <Setter Property="BorderBrush" Value="#B0BEC5"/>
+      </Style>
 
-        <Style x:Key="UnitLabel" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Foreground" Value="#78909C"/>
-            <Setter Property="FontSize" Value="11"/>
-            <Setter Property="Margin" Value="5,0,0,0"/>
-        </Style>
+      <Style x:Key="UnitLabel" TargetType="TextBlock">
+         <Setter Property="VerticalAlignment" Value="Center"/>
+         <Setter Property="Foreground" Value="#78909C"/>
+         <Setter Property="FontSize" Value="11"/>
+         <Setter Property="Margin" Value="5,0,0,0"/>
+      </Style>
 
-        <Style TargetType="ComboBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="FontSize" Value="12"/>
-            <Setter Property="BorderBrush" Value="#B0BEC5"/>
-        </Style>
+      <Style TargetType="ComboBox">
+         <Setter Property="Height" Value="26"/>
+         <Setter Property="VerticalContentAlignment" Value="Center"/>
+         <Setter Property="FontSize" Value="12"/>
+         <Setter Property="BorderBrush" Value="#B0BEC5"/>
+      </Style>
 
-        <conv:BooleanCollapsedVisibilityConverter x:Key="BoolToVis"/>
-        <conv:DoubleToStringConverter x:Key="DoubleConv"/>
+      <conv:BooleanCollapsedVisibilityConverter x:Key="BoolToVis"/>
 
-    </Window.Resources>
+   </Window.Resources>
 
-    <Grid Margin="12,10,12,10">
-        <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="*"/>
-            <ColumnDefinition Width="10"/>
-            <ColumnDefinition Width="260"/>
-        </Grid.ColumnDefinitions>
-        <Grid.RowDefinitions>
-            <RowDefinition Height="Auto"/>
-            <RowDefinition Height="Auto"/>
-        </Grid.RowDefinitions>
+   <Grid Margin="12,10,12,10">
+      <Grid.RowDefinitions>
+         <RowDefinition Height="Auto"/>
+         <RowDefinition Height="Auto"/>
+      </Grid.RowDefinitions>
 
-        <ScrollViewer Grid.Column="0" Grid.Row="0" VerticalScrollBarVisibility="Auto">
-            <StackPanel>
+      <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+         <StackPanel>
 
-                <!-- ================================================ -->
-                <!-- CANH BAO KICH THUOC REVIT KHONG DU              -->
-                <!-- ================================================ -->
-                <Border Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}"
+            <!-- ================================================ -->
+            <!-- CANH BAO KICH THUOC REVIT KHONG DU              -->
+            <!-- ================================================ -->
+            <Border Visibility="{Binding HasWarning, Converter={StaticResource BoolToVis}}"
                         Background="#FFEBEE"
                         BorderBrush="#C62828"
                         BorderThickness="1.5"
                         CornerRadius="5"
                         Padding="10,8"
                         Margin="0,0,0,6">
-                    <StackPanel Orientation="Horizontal">
-                        <TextBlock Text="⚠ " FontSize="16" Foreground="#C62828" VerticalAlignment="Top"/>
-                        <TextBlock Text="{Binding WarningText}"
+               <StackPanel Orientation="Horizontal">
+                  <TextBlock Text="⚠ " FontSize="16" Foreground="#C62828" VerticalAlignment="Top"/>
+                  <TextBlock Text="{Binding WarningText}"
                                    Foreground="#B71C1C"
                                    FontWeight="SemiBold"
                                    FontSize="12"
                                    TextWrapping="Wrap"
                                    VerticalAlignment="Center"/>
-                    </StackPanel>
-                </Border>
+               </StackPanel>
+            </Border>
 
-                <!-- ================================================ -->
-                <!-- ROW 1: Sức chịu tải nền  |  Kích thước móng     -->
-                <!-- ================================================ -->
-                <Grid Margin="0,0,0,0">
-                    <Grid.ColumnDefinitions>
+            <!-- ================================================ -->
+            <!-- ROW 1: Sức chịu tải nền  |  Kích thước móng     -->
+            <!-- ================================================ -->
+            <Grid Margin="0,0,0,0">
+               <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+               </Grid.ColumnDefinitions>
+
+               <!-- GROUP: Sức chịu tải nền -->
+               <GroupBox Grid.Column="0">
+                  <GroupBox.Header>
+                     <TextBlock Text="Sức chịu tải nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                  </GroupBox.Header>
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="110"/>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="45"/>
+                     </Grid.ColumnDefinitions>
+                     <Grid.RowDefinitions>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                     </Grid.RowDefinitions>
+
+                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Sức chịu tải R :" Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding R, StringFormat=N2}"    Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="0" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+
+                     <TextBlock Grid.Row="1" Grid.Column="0" Text="qmax :"          Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding QMax, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="1" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+
+                     <TextBlock Grid.Row="2" Grid.Column="0" Text="qmin :"          Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding QMin, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="2" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+
+                     <TextBlock Grid.Row="3" Grid.Column="0" Text="qtb :"           Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding QTb,  StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="3" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+                  </Grid>
+               </GroupBox>
+
+               <!-- GROUP: Kích thước móng -->
+               <GroupBox Grid.Column="2">
+                  <GroupBox.Header>
+                     <TextBlock Text="Kích thước móng" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                  </GroupBox.Header>
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="80"/>
                         <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="30"/>
+                     </Grid.ColumnDefinitions>
+                     <Grid.RowDefinitions>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                     </Grid.RowDefinitions>
 
-                    <!-- GROUP: Sức chịu tải nền -->
-                    <GroupBox Grid.Column="0">
-                        <GroupBox.Header>
-                            <TextBlock Text="Sức chịu tải nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
-                        </GroupBox.Header>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="110"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="45"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                            </Grid.RowDefinitions>
+                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều rộng B :" Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FoundationB, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="0" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Sức chịu tải R :" Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding R, StringFormat=N2}"    Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều dài L :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FoundationL, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="1" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="qmax :"          Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding QMax, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều cao h :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding FoundationH, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="2" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="qmin :"          Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding QMin, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
-
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="qtb :"           Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding QTb,  StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="kPa" Style="{StaticResource UnitLabel}"/>
-                        </Grid>
-                    </GroupBox>
-
-                    <!-- GROUP: Kích thước móng -->
-                    <GroupBox Grid.Column="2">
-                        <GroupBox.Header>
-                            <TextBlock Text="Kích thước móng" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
-                        </GroupBox.Header>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="80"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="30"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                            </Grid.RowDefinitions>
-
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Chiều rộng B :" Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding FoundationB, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
-
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chiều dài L :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding FoundationL, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="1" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
-
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Chiều cao h :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="2" Grid.Column="1" Text="{Binding FoundationH, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
-
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Diện tích :"    Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="3" Grid.Column="1"
+                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Diện tích :"    Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="3" Grid.Column="1"
                                        Style="{StaticResource ResultBox}">
-                                <TextBox.Text>
-                                    <MultiBinding StringFormat="{}{0:N2} x {1:N2}">
-                                        <Binding Path="FoundationB"/>
-                                        <Binding Path="FoundationL"/>
-                                    </MultiBinding>
-                                </TextBox.Text>
-                            </TextBox>
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="m&#xB2;" Style="{StaticResource UnitLabel}"/>
-                        </Grid>
-                    </GroupBox>
-                </Grid>
+                        <TextBox.Text>
+                           <MultiBinding StringFormat="{}{0:N2} x {1:N2}">
+                              <Binding Path="FoundationB"/>
+                              <Binding Path="FoundationL"/>
+                           </MultiBinding>
+                        </TextBox.Text>
+                     </TextBox>
+                     <TextBlock Grid.Row="3" Grid.Column="2" Text="m&#xB2;" Style="{StaticResource UnitLabel}"/>
+                  </Grid>
+               </GroupBox>
+            </Grid>
 
-                <!-- ================================================ -->
-                <!-- ROW 2: Kiểm tra điều kiện                        -->
-                <!-- ================================================ -->
-                <GroupBox>
-                    <GroupBox.Header>
-                        <TextBlock Text="Kiểm tra điều kiện áp lực nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
-                    </GroupBox.Header>
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="25"/>
-                            <RowDefinition Height="28"/>
-                        </Grid.RowDefinitions>
+            <!-- ================================================ -->
+            <!-- ROW 2: Kiểm tra điều kiện                        -->
+            <!-- ================================================ -->
+            <GroupBox>
+               <GroupBox.Header>
+                  <TextBlock Text="Kiểm tra điều kiện áp lực nền" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+               </GroupBox.Header>
+               <Grid>
+                  <Grid.ColumnDefinitions>
+                     <ColumnDefinition Width="*"/>
+                     <ColumnDefinition Width="*"/>
+                     <ColumnDefinition Width="*"/>
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                     <RowDefinition Height="25"/>
+                     <RowDefinition Height="28"/>
+                  </Grid.RowDefinitions>
 
-                        <!-- Header row -->
-                        <TextBlock Grid.Row="0" Grid.Column="0"
+                  <!-- Header row -->
+                  <TextBlock Grid.Row="0" Grid.Column="0"
                                    Text="qtb &#x2264; R" FontSize="12" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#546E7A"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1"
+                  <TextBlock Grid.Row="0" Grid.Column="1"
                                    Text="qmax &#x2264; 1.2R" FontSize="12" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#546E7A"/>
-                        <TextBlock Grid.Row="0" Grid.Column="2"
+                  <TextBlock Grid.Row="0" Grid.Column="2"
                                    Text="qmin &#x2265; 0" FontSize="12" FontWeight="SemiBold"
                                    HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="#546E7A"/>
 
-                        <!-- Result badges -->
-                        <Border Grid.Row="1" Grid.Column="0" CornerRadius="4" Margin="20,2"
+                  <!-- Result badges -->
+                  <Border Grid.Row="1" Grid.Column="0" CornerRadius="4" Margin="20,2"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Center"
                                 Background="{Binding BgQtb}">
-                            <TextBlock Text="{Binding TextQtb}"
+                     <TextBlock Text="{Binding TextQtb}"
                                        HorizontalAlignment="Center" Padding="0,4"
                                        Foreground="White" FontWeight="Bold" FontSize="12"/>
-                        </Border>
+                  </Border>
 
-                        <Border Grid.Row="1" Grid.Column="1" CornerRadius="4" Margin="20,2"
+                  <Border Grid.Row="1" Grid.Column="1" CornerRadius="4" Margin="20,2"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Center"
                                 Background="{Binding BgQmax}">
-                            <TextBlock Text="{Binding TextQmax}"
+                     <TextBlock Text="{Binding TextQmax}"
                                        HorizontalAlignment="Center" Padding="0,4"
                                        Foreground="White" FontWeight="Bold" FontSize="12"/>
-                        </Border>
+                  </Border>
 
-                        <Border Grid.Row="1" Grid.Column="2" CornerRadius="4" Margin="20,2"
+                  <Border Grid.Row="1" Grid.Column="2" CornerRadius="4" Margin="20,2"
                                 HorizontalAlignment="Stretch" VerticalAlignment="Center"
                                 Background="{Binding BgQmin}">
-                            <TextBlock Text="{Binding TextQmin}"
+                     <TextBlock Text="{Binding TextQmin}"
                                        HorizontalAlignment="Center" Padding="0,4"
                                        Foreground="White" FontWeight="Bold" FontSize="12"/>
-                        </Border>
-                    </Grid>
-                </GroupBox>
+                  </Border>
+               </Grid>
+            </GroupBox>
 
-                <!-- ================================================ -->
-                <!-- ROW 3: Chọn thép X  |  Chọn thép Y              -->
-                <!-- ================================================ -->
-                <Grid>
-                    <Grid.ColumnDefinitions>
+            <!-- ================================================ -->
+            <!-- ROW 3: Chọn thép X  |  Chọn thép Y              -->
+            <!-- ================================================ -->
+            <Grid>
+               <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="*"/>
+                  <ColumnDefinition Width="8"/>
+                  <ColumnDefinition Width="*"/>
+               </Grid.ColumnDefinitions>
+
+               <!-- GROUP: Chọn thép phương X -->
+               <GroupBox Grid.Column="0">
+                  <GroupBox.Header>
+                     <TextBlock Text="Chọn thép phương X" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                  </GroupBox.Header>
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="115"/>
                         <ColumnDefinition Width="*"/>
-                        <ColumnDefinition Width="8"/>
-                        <ColumnDefinition Width="*"/>
-                    </Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="50"/>
+                     </Grid.ColumnDefinitions>
+                     <Grid.RowDefinitions>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                     </Grid.RowDefinitions>
 
-                    <!-- GROUP: Chọn thép phương X -->
-                    <GroupBox Grid.Column="0">
-                        <GroupBox.Header>
-                            <TextBlock Text="Chọn thép phương X" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
-                        </GroupBox.Header>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="115"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="50"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                            </Grid.RowDefinitions>
+                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Asx yêu cầu :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsxRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asx yêu cầu :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsxRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
-
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
-                            <ComboBox  Grid.Row="1" Grid.Column="1"
+                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
+                     <ComboBox  Grid.Row="1" Grid.Column="1"
                                        ItemsSource="{Binding DiameterOptions}"
                                        SelectedItem="{Binding DiaX}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="2" Grid.Column="1"
-                                       Text="{Binding SpacingX, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
+                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding SpacingX, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asx thực tế :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsxActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Asx thực tế :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsxActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <!-- Kết quả kiểm tra thép X -->
-                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
+                     <!-- Kết quả kiểm tra thép X -->
+                     <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
                                     Background="{Binding BgAsx}">
-                                <TextBlock Text="{Binding TextAsx}"
+                        <TextBlock Text="{Binding TextAsx}"
                                            HorizontalAlignment="Center" Padding="0,4"
                                            Foreground="White" FontWeight="Bold" FontSize="12"/>
-                            </Border>
-                        </Grid>
-                    </GroupBox>
+                     </Border>
+                  </Grid>
+               </GroupBox>
 
-                    <!-- GROUP: Chọn thép phương Y -->
-                    <GroupBox Grid.Column="2">
-                        <GroupBox.Header>
-                            <TextBlock Text="Chọn thép phương Y" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
-                        </GroupBox.Header>
-                        <Grid>
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="115"/>
-                                <ColumnDefinition Width="*"/>
-                                <ColumnDefinition Width="50"/>
-                            </Grid.ColumnDefinitions>
-                            <Grid.RowDefinitions>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                                <RowDefinition Height="29"/>
-                            </Grid.RowDefinitions>
+               <!-- GROUP: Chọn thép phương Y -->
+               <GroupBox Grid.Column="2">
+                  <GroupBox.Header>
+                     <TextBlock Text="Chọn thép phương Y" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                  </GroupBox.Header>
+                  <Grid>
+                     <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="115"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="50"/>
+                     </Grid.ColumnDefinitions>
+                     <Grid.RowDefinitions>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                        <RowDefinition Height="29"/>
+                     </Grid.RowDefinitions>
 
-                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Asy yêu cầu :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsyRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="0" Grid.Column="0" Text="Asy yêu cầu :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding AsyRequired, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="0" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
-                            <ComboBox  Grid.Row="1" Grid.Column="1"
+                     <TextBlock Grid.Row="1" Grid.Column="0" Text="Chọn đường kính :" Style="{StaticResource FieldLabel}"/>
+                     <ComboBox  Grid.Row="1" Grid.Column="1"
                                        ItemsSource="{Binding DiameterOptions}"
                                        SelectedItem="{Binding DiaY}"/>
 
-                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="2" Grid.Column="1"
-                                       Text="{Binding SpacingY, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
+                     <TextBlock Grid.Row="2" Grid.Column="0" Text="Khoảng cách :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="2" Grid.Column="1"
+                                       Text="{Binding SpacingY, UpdateSourceTrigger=PropertyChanged}"
                                        Style="{StaticResource InputBox}"/>
-                            <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="2" Grid.Column="2" Text="mm" Style="{StaticResource UnitLabel}"/>
 
-                            <TextBlock Grid.Row="3" Grid.Column="0" Text="Asy thực tế :"  Style="{StaticResource FieldLabel}"/>
-                            <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsyActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
-                            <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
+                     <TextBlock Grid.Row="3" Grid.Column="0" Text="Asy thực tế :"  Style="{StaticResource FieldLabel}"/>
+                     <TextBox   Grid.Row="3" Grid.Column="1" Text="{Binding AsyActual, StringFormat=N1}" Style="{StaticResource ResultBox}"/>
+                     <TextBlock Grid.Row="3" Grid.Column="2" Text="mm&#xB2;/m" Style="{StaticResource UnitLabel}"/>
 
-                            <!-- Kết quả kiểm tra thép Y -->
-                            <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
+                     <!-- Kết quả kiểm tra thép Y -->
+                     <Border Grid.Row="4" Grid.Column="1" CornerRadius="4" Margin="0,4"
                                     Background="{Binding BgAsy}">
-                                <TextBlock Text="{Binding TextAsy}"
+                        <TextBlock Text="{Binding TextAsy}"
                                            HorizontalAlignment="Center" Padding="0,4"
                                            Foreground="White" FontWeight="Bold" FontSize="12"/>
-                            </Border>
-                        </Grid>
-                    </GroupBox>
-                </Grid>
+                     </Border>
+                  </Grid>
+               </GroupBox>
+            </Grid>
 
-            </StackPanel>
-        </ScrollViewer>
+         </StackPanel>
+      </ScrollViewer>
 
-        <!-- ================================================ -->
-        <!-- BUTTONS                                           -->
-        <!-- ================================================ -->
-        <StackPanel Grid.Column="0" Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
-            <Button Width="90" Height="30" Margin="0,0,8,0" Cursor="Hand"
+      <!-- ================================================ -->
+      <!-- BUTTONS                                           -->
+      <!-- ================================================ -->
+      <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+         <Button Width="90" Height="30" Margin="0,0,8,0" Cursor="Hand"
                     Command="{Binding DrawCommand}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="#1565C0" CornerRadius="4" Padding="10,0">
-                            <TextBlock Text="Vẽ thép" Foreground="White"
+            <Button.Template>
+               <ControlTemplate TargetType="Button">
+                  <Border Background="#1565C0" CornerRadius="4" Padding="10,0">
+                     <TextBlock Text="Vẽ thép" Foreground="White"
                                        FontWeight="Bold" FontSize="13"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
-            <Button Width="80" Height="30" Margin="0,0,8,0" Cursor="Hand"
+                  </Border>
+               </ControlTemplate>
+            </Button.Template>
+         </Button>
+         <Button Width="80" Height="30" Margin="0,0,8,0" Cursor="Hand"
                     IsDefault="True" Command="{Binding OkCommand}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="#2E7D32" CornerRadius="4" Padding="10,0">
-                            <TextBlock Text="OK" Foreground="White"
+            <Button.Template>
+               <ControlTemplate TargetType="Button">
+                  <Border Background="#2E7D32" CornerRadius="4" Padding="10,0">
+                     <TextBlock Text="OK" Foreground="White"
                                        FontWeight="Bold" FontSize="13"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
-            <Button Width="80" Height="30" Cursor="Hand"
+                  </Border>
+               </ControlTemplate>
+            </Button.Template>
+         </Button>
+         <Button Width="80" Height="30" Cursor="Hand"
                     IsCancel="True" Command="{Binding CancelCommand}">
-                <Button.Template>
-                    <ControlTemplate TargetType="Button">
-                        <Border Background="#C62828" CornerRadius="4" Padding="10,0">
-                            <TextBlock Text="Hủy" Foreground="White"
+            <Button.Template>
+               <ControlTemplate TargetType="Button">
+                  <Border Background="#C62828" CornerRadius="4" Padding="10,0">
+                     <TextBlock Text="Hủy" Foreground="White"
                                        FontWeight="Bold" FontSize="13"
                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
-                        </Border>
-                    </ControlTemplate>
-                </Button.Template>
-            </Button>
-        </StackPanel>
+                  </Border>
+               </ControlTemplate>
+            </Button.Template>
+         </Button>
+      </StackPanel>
 
-        <!-- ================================================ -->
-        <!-- PREVIEW ẢNH MÓNG ĐƠN (cột phải)                -->
-        <!-- ================================================ -->
-        <Border Grid.Column="2" Grid.RowSpan="2"
-                Background="White"
-                BorderBrush="#1565C0"
-                BorderThickness="1.5"
-                CornerRadius="6"
-                Padding="8"
-                VerticalAlignment="Top">
-            <StackPanel>
-                <TextBlock Text="Sơ đồ móng đơn"
-                           FontSize="12" FontWeight="SemiBold"
-                           Foreground="#1565C0"
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,6"/>
-                <Image Source="/FoundationDesigner;component/Resources/Icons/foundation.png"
-                       Width="230"
-                       HorizontalAlignment="Center"
-                       Stretch="Uniform"/>
-                <!-- Kích thước hiển thị bên dưới ảnh -->
-                <Border Background="#E3F2FD" CornerRadius="4" Padding="8,6" Margin="0,8,0,0">
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*"/>
-                            <ColumnDefinition Width="*"/>
-                        </Grid.ColumnDefinitions>
-                        <Grid.RowDefinitions>
-                            <RowDefinition Height="22"/>
-                            <RowDefinition Height="22"/>
-                            <RowDefinition Height="22"/>
-                            <RowDefinition Height="22"/>
-                            <RowDefinition Height="22"/>
-                        </Grid.RowDefinitions>
-
-                        <TextBlock Grid.Row="0" Grid.Column="0" Text="B =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
-                        <TextBlock Grid.Row="0" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0:N2} m">
-                                    <Binding Path="FoundationB"/>
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-
-                        <TextBlock Grid.Row="1" Grid.Column="0" Text="L =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
-                        <TextBlock Grid.Row="1" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0:N2} m">
-                                    <Binding Path="FoundationL"/>
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-
-                        <TextBlock Grid.Row="2" Grid.Column="0" Text="h =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
-                        <TextBlock Grid.Row="2" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0:N2} m">
-                                    <Binding Path="FoundationH"/>
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-
-                        <TextBlock Grid.Row="3" Grid.Column="0" Text="hm =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
-                        <TextBlock Grid.Row="3" Grid.Column="1" VerticalAlignment="Center" FontSize="12" FontWeight="SemiBold" Foreground="#1565C0">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0:N2} m">
-                                    <Binding Path="Hm"/>
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-
-                        <TextBlock Grid.Row="4" Grid.Column="0" Text="bc × hc =" VerticalAlignment="Center" FontSize="12" Foreground="#37474F"/>
-                        <TextBlock Grid.Row="4" Grid.Column="1" VerticalAlignment="Center" FontSize="11" FontWeight="SemiBold" Foreground="#1565C0">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat="{}{0:N2}×{1:N2} m">
-                                    <Binding Path="ColumnB"/>
-                                    <Binding Path="ColumnH"/>
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-                    </Grid>
-                </Border>
-            </StackPanel>
-        </Border>
-
-    </Grid>
+   </Grid>
 </Window>

@@ -70,7 +70,7 @@ namespace FoundationDesigner.Views
 			SoilCanvas.Children.Clear();
 
 			double cw = SoilCanvas.Width;    // 278
-			double ch = 300;   // 400
+			double ch = SoilCanvas.Height;   // 400
 
 			const double leftAxis  = 38.0;
 			const double rightPad  =  6.0;

@@ -331,7 +331,7 @@
                 CornerRadius="6"
                 Padding="6"
                 VerticalAlignment="Top">
-            <Canvas x:Name="SoilCanvas" Width="278" Height="300" Background="White"/>
+            <Canvas x:Name="SoilCanvas" Width="278" Height="650" Background="White"/>
         </Border>
 
     </Grid>
