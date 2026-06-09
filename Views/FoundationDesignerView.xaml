@@ -126,32 +126,51 @@
                 <!-- GROUP 2: THONG SO DIA CHAT -->
                 <GroupBox>
                     <GroupBox.Header>
-                        <TextBlock Text="Thông số địa chất"
-                                   FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <TextBlock Text="Thông số địa chất"
+                                       FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"
+                                       VerticalAlignment="Center"/>
+                            <CheckBox IsChecked="{Binding IsGeologyLocked}"
+                                      Margin="12,0,0,0" VerticalAlignment="Center"
+                                      Content="Khóa chỉnh sửa"
+                                      FontSize="11" FontWeight="Normal" Foreground="#546E7A"/>
+                        </StackPanel>
                     </GroupBox.Header>
                     <StackPanel>
 
                         <!-- Buttons Add / Remove layer -->
                         <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,0,0,4">
                             <Button Width="90" Height="24" Margin="0,0,6,0" Cursor="Hand"
-                                    Command="{Binding AddLayerCommand}">
+                                    Command="{Binding AddLayerCommand}"
+                                    IsEnabled="{Binding IsGeologyLocked, Converter={conv:InverseBooleanConverter}}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="#1976D2" CornerRadius="3">
+                                        <Border x:Name="Bd" Background="#1976D2" CornerRadius="3">
                                             <TextBlock Text="+ Thêm lớp" Foreground="White" FontSize="11"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Button.Template>
                             </Button>
                             <Button Width="90" Height="24" Cursor="Hand"
-                                    Command="{Binding RemoveLayerCommand}">
+                                    Command="{Binding RemoveLayerCommand}"
+                                    IsEnabled="{Binding IsGeologyLocked, Converter={conv:InverseBooleanConverter}}">
                                 <Button.Template>
                                     <ControlTemplate TargetType="Button">
-                                        <Border Background="#E53935" CornerRadius="3">
+                                        <Border x:Name="Bd" Background="#E53935" CornerRadius="3">
                                             <TextBlock Text="- Xóa lớp" Foreground="White" FontSize="11"
                                                        HorizontalAlignment="Center" VerticalAlignment="Center"/>
                                         </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsEnabled" Value="False">
+                                                <Setter TargetName="Bd" Property="Opacity" Value="0.4"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
                                     </ControlTemplate>
                                 </Button.Template>
                             </Button>
@@ -160,6 +179,7 @@
                         <!-- DataGrid: danh sách lớp đất -->
                         <DataGrid ItemsSource="{Binding SoilLayers}"
                                   SelectedItem="{Binding SelectedSoilLayer}"
+                                  IsReadOnly="{Binding IsGeologyLocked}"
                                   AutoGenerateColumns="False"
                                   CanUserAddRows="False"
                                   CanUserDeleteRows="False"
@@ -190,7 +210,9 @@
                                 <ColumnDefinition Width="55"/>
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
-                            <TextBox   Grid.Column="1" Text="{Binding Hm, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox   Grid.Column="1"
+                                       Text="{Binding Hm, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
+                                       IsReadOnly="{Binding IsGeologyLocked}"/>
                             <TextBlock Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
                         </Grid>
 

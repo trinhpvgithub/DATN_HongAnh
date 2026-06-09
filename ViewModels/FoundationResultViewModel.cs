@@ -217,8 +217,27 @@ namespace FoundationDesigner.ViewModels
 		/// </summary>
 		public bool ReturnToDesigner { get; private set; }
 
+	// ============================================================
+	// Kiem tra choc thung (Punching Shear – TCVN 5574:2018)
+	// ============================================================
+	[ObservableProperty] private double _punchingForce;    // F choc thung (kN)
+	[ObservableProperty] private double _punchingResist;   // kha nang chong choc thung (kN)
+
+	public bool            CheckPunching  => PunchingForce <= PunchingResist;
+	public string          TextPunching   => CheckPunching ? "ĐẠT" : "KHÔNG ĐẠT";
+	public SolidColorBrush BgPunching     => CheckPunching ? GreenBrush : RedBrush;
+
+	partial void OnPunchingForceChanged(double value)
+	{
+		OnPropertyChanged(nameof(CheckPunching)); OnPropertyChanged(nameof(TextPunching)); OnPropertyChanged(nameof(BgPunching));
+	}
+	partial void OnPunchingResistChanged(double value)
+	{
+		OnPropertyChanged(nameof(CheckPunching)); OnPropertyChanged(nameof(TextPunching)); OnPropertyChanged(nameof(BgPunching));
+	}
+
 		private bool HasAnyFailure =>
-			!CheckQtb || !CheckQmax || !CheckQmin || !CheckAsx || !CheckAsy || HasWarning;
+			!CheckQtb || !CheckQmax || !CheckQmin || !CheckAsx || !CheckAsy || !CheckPunching || HasWarning;
 
 		[RelayCommand]
 		private void Ok() => RequestClose?.Invoke(true);

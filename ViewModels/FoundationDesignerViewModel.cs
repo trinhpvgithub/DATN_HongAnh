@@ -135,6 +135,11 @@ namespace FoundationDesigner.ViewModels
 		}
 
 		// ============================================================
+		// ============================================================
+		// Khoa dia chat
+		// ============================================================
+		[ObservableProperty] private bool _isGeologyLocked;
+
 		// Vat lieu
 		// ============================================================
 		[ObservableProperty] private string? _capBeTong = "B25";

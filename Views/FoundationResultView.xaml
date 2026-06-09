@@ -353,6 +353,42 @@
                </GroupBox>
             </Grid>
 
+            <!-- ================================================ -->
+            <!-- ROW 4: Kiểm tra chọc thủng                       -->
+            <!-- ================================================ -->
+            <GroupBox>
+               <GroupBox.Header>
+                  <TextBlock Text="Kiểm tra chọc thủng" FontWeight="SemiBold" FontSize="13" Foreground="#1565C0"/>
+               </GroupBox.Header>
+               <Grid>
+                  <Grid.ColumnDefinitions>
+                     <ColumnDefinition Width="130"/>
+                     <ColumnDefinition Width="*"/>
+                     <ColumnDefinition Width="35"/>
+                  </Grid.ColumnDefinitions>
+                  <Grid.RowDefinitions>
+                     <RowDefinition Height="29"/>
+                     <RowDefinition Height="29"/>
+                     <RowDefinition Height="29"/>
+                  </Grid.RowDefinitions>
+
+                  <TextBlock Grid.Row="0" Grid.Column="0" Text="Lực chọc thủng F :" Style="{StaticResource FieldLabel}"/>
+                  <TextBox   Grid.Row="0" Grid.Column="1" Text="{Binding PunchingForce, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                  <TextBlock Grid.Row="0" Grid.Column="2" Text="kN" Style="{StaticResource UnitLabel}"/>
+
+                  <TextBlock Grid.Row="1" Grid.Column="0" Text="Sức kháng [Rbt·u·h₀] :" Style="{StaticResource FieldLabel}"/>
+                  <TextBox   Grid.Row="1" Grid.Column="1" Text="{Binding PunchingResist, StringFormat=N2}" Style="{StaticResource ResultBox}"/>
+                  <TextBlock Grid.Row="1" Grid.Column="2" Text="kN" Style="{StaticResource UnitLabel}"/>
+
+                  <Border Grid.Row="2" Grid.Column="1" CornerRadius="4" Margin="0,4"
+                                Background="{Binding BgPunching}">
+                     <TextBlock Text="{Binding TextPunching}"
+                                      HorizontalAlignment="Center" Padding="0,4"
+                                      Foreground="White" FontWeight="Bold" FontSize="12"/>
+                  </Border>
+               </Grid>
+            </GroupBox>
+
          </StackPanel>
       </ScrollViewer>
 

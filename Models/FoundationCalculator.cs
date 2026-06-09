@@ -154,6 +154,20 @@ namespace FoundationDesigner.Models
 			double mI_Asy = qtt * cy * cy / 2.0;
 			res.AsxRequired = Math.Round(CalcAs(mI_Asx, h0, Rb, Rs), 1);
 			res.AsyRequired = Math.Round(CalcAs(mI_Asy, h0, Rb, Rs), 1);
+
+			// ── Kiểm tra chọc thủng (TCVN 5574:2018) ─────────────────────
+			// Đáy tháp chọc thủng (mở rộng h0 mỗi phía từ mép cột)
+			double bp      = Math.Min(bc + 2.0 * h0, B);
+			double lp      = Math.Min(hc + 2.0 * h0, L);
+			// Lực chọc thủng: phản lực nền trên phần diện tích ngoài tháp
+			double fPunch  = qtt * Math.Max(B * L - bp * lp, 0.0);
+			// Chu vi tiết diện kiểm tra (tại h0/2 tính từ mép cột)
+			double uM      = 2.0 * ((bc + h0) + (hc + h0));
+			// Sức kháng chọc thủng: Rbt (MPa) × 1000 = kN/m²; × u_m × h0
+			double Rbt     = inp.Rbt;
+			double fResist = Rbt * 1000.0 * uM * h0;
+			res.PunchingForce  = Math.Round(fPunch,  2);
+			res.PunchingResist = Math.Round(fResist, 2);
 		}
 
 		// ─────────────────────────────────────────────────────────────────
