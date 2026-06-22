@@ -211,8 +211,7 @@
                             </Grid.ColumnDefinitions>
                             <TextBlock Grid.Column="0" Text="Chiều sâu đặt móng hm :" Style="{StaticResource InputLabel}"/>
                             <TextBox   Grid.Column="1"
-                                       Text="{Binding Hm, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"
-                                       IsReadOnly="{Binding IsGeologyLocked}"/>
+                                       Text="{Binding Hm, Converter={StaticResource DoubleConv}, UpdateSourceTrigger=PropertyChanged}"/>
                             <TextBlock Grid.Column="2" Text="m" Style="{StaticResource UnitLabel}"/>
                         </Grid>
 

@@ -8,7 +8,13 @@ namespace FoundationDesigner.Views
         {
             DataContext = viewModel;
             InitializeComponent();
-            viewModel.RequestClose = result => DialogResult = result;
+            viewModel.RequestClose        = result => DialogResult = result;
+            viewModel.ShowStatisticsAction = (vm, count) =>
+            {
+                var statsVm   = new SteelStatisticsViewModel(vm, count);
+                var statsView = new SteelStatisticsView(statsVm) { Owner = this };
+                statsView.ShowDialog();
+            };
         }
     }
 }

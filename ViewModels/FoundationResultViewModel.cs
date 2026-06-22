@@ -248,5 +248,13 @@ namespace FoundationDesigner.ViewModels
 			ReturnToDesigner = true;
 			RequestClose?.Invoke(false);
 		}
+
+		// ============================================================
+		// Thong ke thep
+		// ============================================================
+		[RelayCommand]
+		private void ShowStatistics() => ShowStatisticsAction?.Invoke(this, _foundationIds?.Count ?? 1);
+
+		public Action<FoundationResultViewModel, int>? ShowStatisticsAction { get; set; }
 	}
 }

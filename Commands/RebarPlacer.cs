@@ -83,6 +83,8 @@ namespace FoundationDesigner.Commands
 			double spacingXFt = vm.SpacingX / 1000.0 * MToFt;
 			double spacingYFt = vm.SpacingY / 1000.0 * MToFt;
 
+			var hookType = Find90HookType(doc);
+
 			// ── Thép phương lX (chạy dọc lX, bước theo lY) ──────────────
 			int nX = Math.Max(2, (int)Math.Round(2.0 * halfL / spacingXFt) + 1);
 			for (int i = 0; i < nX; i++)
@@ -92,7 +94,7 @@ namespace FoundationDesigner.Commands
 				                    cy + offL * lY.Y - halfB * lX.Y, zX);
 				var end   = new XYZ(cx + offL * lY.X + halfB * lX.X,
 				                    cy + offL * lY.Y + halfB * lX.Y, zX);
-				PlaceBar(doc, host, barTypeX, start, end);
+				PlaceBar(doc, host, barTypeX, start, end, hookType);
 			}
 
 			// ── Thép phương lY (chạy dọc lY, bước theo lX) ──────────────
@@ -104,7 +106,7 @@ namespace FoundationDesigner.Commands
 				                    cy + offB * lX.Y - halfL * lY.Y, zY);
 				var end   = new XYZ(cx + offB * lX.X + halfL * lY.X,
 				                    cy + offB * lX.Y + halfL * lY.Y, zY);
-				PlaceBar(doc, host, barTypeY, start, end);
+				PlaceBar(doc, host, barTypeY, start, end, hookType);
 			}
 		}
 
@@ -205,22 +207,44 @@ namespace FoundationDesigner.Commands
 
 		// ── Helpers ──────────────────────────────────────────────────────
 
-		/// <summary>Tạo một thanh thép thẳng không uốn móc.</summary>
+		/// <summary>Tạo thanh thép có móc 90° uốn lên trên ở hai đầu.</summary>
 		private static void PlaceBar(Document doc, Element host,
-		                             RebarBarType barType, XYZ start, XYZ end)
+		                             RebarBarType barType, XYZ start, XYZ end,
+		                             RebarHookType? hookType)
 		{
 			var curve = Line.CreateBound(start, end);
+
+			// Normal = barDir × Z  →  mặt phẳng chứa thanh thép là mặt phẳng đứng dọc theo bar
+			// Với normal này, orientation Left ở cả hai đầu → móc bẻ lên +Z (lên trên)
+			XYZ barDir = (end - start).Normalize();
+			XYZ normal = barDir.CrossProduct(XYZ.BasisZ);
+			if (normal.GetLength() < 1e-6) normal = XYZ.BasisY;
+			else normal = normal.Normalize();
 
 			Rebar.CreateFromCurves(
 				doc,
 				RebarStyle.Standard,
-				barType, null, null,
-				host, XYZ.BasisZ,
+				barType, hookType, hookType,
+				host, normal,
 				curves: new List<Curve> { curve },
 				startHookOrient: RebarHookOrientation.Left,
-				endHookOrient: RebarHookOrientation.Right,
+				endHookOrient:   RebarHookOrientation.Left,
 				useExistingShapeIfPossible: true,
 				createNewShape: true);
+		}
+
+		/// <summary>Tìm RebarHookType có góc gần 90° nhất trong dự án.</summary>
+		private static RebarHookType? Find90HookType(Document doc)
+		{
+			RebarHookType? best    = null;
+			double         minDiff = double.MaxValue;
+			foreach (RebarHookType ht in new FilteredElementCollector(doc)
+			                                 .OfClass(typeof(RebarHookType)))
+			{
+				double diff = Math.Abs(ht.HookAngle - Math.PI / 2.0);
+				if (diff < minDiff) { minDiff = diff; best = ht; }
+			}
+			return best;
 		}
 
 		/// <summary>

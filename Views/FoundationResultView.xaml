@@ -396,6 +396,18 @@
       <!-- BUTTONS                                           -->
       <!-- ================================================ -->
       <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,5,0,0">
+         <Button Width="120" Height="30" Margin="0,0,8,0" Cursor="Hand"
+                    Command="{Binding ShowStatisticsCommand}">
+            <Button.Template>
+               <ControlTemplate TargetType="Button">
+                  <Border Background="#546E7A" CornerRadius="4" Padding="10,0">
+                     <TextBlock Text="Thống kê thép" Foreground="White"
+                                       FontWeight="Bold" FontSize="13"
+                                       HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                  </Border>
+               </ControlTemplate>
+            </Button.Template>
+         </Button>
          <Button Width="90" Height="30" Margin="0,0,8,0" Cursor="Hand"
                     Command="{Binding DrawCommand}">
             <Button.Template>
